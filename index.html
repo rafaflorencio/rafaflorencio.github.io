@@ -237,6 +237,12 @@ h2 { font-size: clamp(40px, 6.4vw, 92px); }
 }
 .celular video, .celular img { width: 100%; height: 100%; object-fit: cover; border-radius: 28px; display: block; background: #dfe9f7; }
 .celular::before { content: ""; position: absolute; top: 14px; left: 50%; width: 30%; height: 16px; margin-left: -15%; border-radius: 10px; background: #111; z-index: 2; }
+/* moldura de janela para os vídeos de computador */
+.janela { position: relative; width: min(90%, 580px); border-radius: 12px; overflow: hidden; background: #16161c;
+  box-shadow: 0 30px 60px rgba(20,20,40,.3), 0 0 0 1px rgba(255,255,255,.08); transform: rotate(-1.2deg); }
+.janela .barra { height: 24px; display: flex; align-items: center; padding: 0 12px; font-family: var(--mono); font-size: 10.5px; color: #a7a7b6; letter-spacing: .02em; border-bottom: 1px solid rgba(255,255,255,.06); }
+.janela video { display: block; width: 100%; aspect-ratio: var(--ar, 16 / 9); object-fit: cover; background: #23232b; }
+@media (max-width: 860px) { .janela { width: min(82%, calc((210px - 66px) * 16 / 9)); transform: rotate(-1.2deg) translate(6%, 8px); } .carta .capa .numero { z-index: 3; } }
 /* capas desenhadas (até chegarem os vídeos) */
 .capa-desenho { width: 78%; max-width: 420px; height: auto; color: var(--texto); }
 .cronometro { font-family: var(--mono); color: #fff; text-align: left; }
@@ -422,15 +428,7 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
         </article>
         <article class="carta vidro c2"><span class="veu"></span>
           <div class="capa"><span class="numero">02</span>
-            <svg class="capa-desenho grande" viewBox="0 0 400 300" fill="none" aria-hidden="true">
-              <!-- cômodo em perspectiva, com os "blocos" de móveis do guia -->
-              <path d="M60 40 L150 95 L250 95 L340 40 M150 95 L150 205 L250 205 L250 95 M60 260 L150 205 M340 260 L250 205" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5"/>
-              <path d="M150 150 L250 150 M200 95 L200 205 M105 67 L105 232 M295 67 L295 232" stroke="currentColor" stroke-opacity=".14" stroke-dasharray="3 4"/>
-              <path d="M163 178 L218 178 L232 190 L177 190 Z" fill="#2f6bff" fill-opacity=".55"/><path d="M163 178 L163 168 L218 168 L218 178" fill="#2f6bff" fill-opacity=".35"/>
-              <path d="M226 140 L242 140 L242 186 L226 186 Z" fill="#00b39b" fill-opacity=".5"/>
-              <path d="M116 222 L160 196 L196 214 L152 240 Z" fill="#ff8a3d" fill-opacity=".45"/>
-              <circle cx="200" cy="150" r="3" fill="currentColor"/><text x="208" y="146" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity=".6">1 m</text>
-            </svg>
+            <div class="janela grande" style="--ar: 16 / 10"><div class="barra">guia de layout por foto</div><video src="midia/guia.mp4" poster="midia/guia-capa.jpg" muted loop playsinline preload="none" aria-label="Vídeo: o Guia de layout em uso, com a foto de um quarto fictício"></video></div>
           </div>
           <div class="info">
             <span class="mono suave" data-t="proj.p2.tag">Produto · geometria · IA de imagem</span>
@@ -445,10 +443,7 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
         </article>
         <article class="carta vidro c3"><span class="veu"></span>
           <div class="capa"><span class="numero">03</span>
-            <div class="cronometro grande" aria-hidden="true">
-              <div class="tempo" id="lapsoTempo">00:12:48</div>
-              <ol><li><span>marcação 01</span><b>00:03:12</b></li><li><span>marcação 02</span><b>00:07:55</b></li><li><span>marcação 03</span><b>00:12:48</b></li></ol>
-            </div>
+            <div class="janela grande"><div class="barra">lapso · painel com dados fictícios</div><video src="midia/lapso.mp4" poster="midia/lapso-capa.jpg" muted loop playsinline preload="none" aria-label="Vídeo: o Lapso marcando sozinho cada vez que o painel atualiza"></video></div>
           </div>
           <div class="info">
             <span class="mono suave" data-t="proj.p3.tag">App Windows · Python · produto</span>
