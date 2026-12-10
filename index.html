@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rafael Florencio · Design, dados e automação</title>
+<meta name="description" content="A conta é a parte fácil. Eu descubro qual conta fazer, e o que fazer com o resultado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  // aplica o tema salvo (ou o do sistema) antes de desenhar, para não "piscar"
+  (function () {
+    let t = null; try { t = localStorage.getItem("tema"); } catch (e) {}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+    document.documentElement.dataset.tema = t;
+  })();
+</script>
+<style>
+/* =========================================================
+   TEMAS: off-white (claro) e grafite (escuro)
+   ========================================================= */
+:root {
+  --fundo: #f4f2ee;
+  --fundo-2: #ebe8e2;
+  --texto: #141414;
+  --suave: #6d6a64;
+  --linha: rgba(20,20,20,.12);
+  --vidro: rgba(255,255,255,.55);
+  --vidro-borda: rgba(255,255,255,.9);
+  --sombra: 0 18px 50px rgba(30,25,15,.10), 0 2px 6px rgba(30,25,15,.06);
+  --acento: #2f6bff;
+  --acento-2: #00b39b;
+  --titulo: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+[data-tema="escuro"] {
+  --fundo: #101112;
+  --fundo-2: #17191b;
+  --texto: #f1efea;
+  --suave: #9a978f;
+  --linha: rgba(241,239,234,.12);
+  --vidro: rgba(40,42,46,.55);
+  --vidro-borda: rgba(255,255,255,.14);
+  --sombra: 0 18px 50px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.3);
+  --acento: #6f97ff;
+  --acento-2: #2fe0c4;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: hidden; overflow-x: clip; }
+body {
+  margin: 0; background: var(--fundo); color: var(--texto); font-family: var(--titulo); line-height: 1.5;
+  transition: background .5s ease, color .5s ease;
+}
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; text-transform: uppercase; }
+
+/* grão bem leve no fundo, para não ficar "chapado" */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- vidro (o toque Liquid Glass que ficou) ---------- */
+.vidro {
+  background: var(--vidro);
+  backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: inset 0 1px 0 var(--vidro-borda), inset 0 0 0 1px var(--linha), var(--sombra);
+}
+
+/* ---------- barra de cima: nome · o que faço · relógio · chaves ---------- */
+.topo {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: 16px clamp(16px, 3vw, 36px); pointer-events: none;
+}
+.topo > * { pointer-events: auto; }
+.topo::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .35s;
+  background: color-mix(in srgb, var(--fundo) 78%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--linha);
+}
+.topo.rolou::before { opacity: 1; }
+.topo .nome { font-weight: 700; font-size: 15px; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+.topo .nome i { width: 8px; height: 8px; border-radius: 50%; background: var(--acento-2); box-shadow: 0 0 0 4px rgba(0,179,155,.22); }
+.topo .meio { color: var(--suave); }
+.topo .direita { justify-self: end; display: flex; align-items: center; gap: 10px; }
+.relogio { color: var(--suave); margin-right: 6px; }
+@media (max-width: 760px) { .topo .meio, .relogio { display: none; } .topo { grid-template-columns: 1fr auto; } }
+
+/* chave sol/lua */
+.chave { position: relative; width: 62px; height: 34px; border-radius: 999px; display: inline-flex; align-items: center; }
+.chave .bolinha {
+  position: absolute; top: 3px; left: 3px; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--fundo); box-shadow: 0 2px 8px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.6);
+  transition: transform .45s cubic-bezier(.5,1.6,.4,1); display: grid; place-items: center;
+}
+[data-tema="escuro"] .chave .bolinha { transform: translateX(28px); }
+.sol-lua { width: 18px; height: 18px; color: #f2a516; transition: color .4s; overflow: visible; }
+[data-tema="escuro"] .sol-lua { color: #cfd8ff; }
+.sol-lua .raios { transform-origin: 12px 12px; transition: transform .5s cubic-bezier(.5,1.6,.4,1), opacity .3s; }
+[data-tema="escuro"] .sol-lua .raios { transform: rotate(45deg) scale(0); opacity: 0; }
+.sol-lua .sombra-lua { transition: transform .5s cubic-bezier(.4,0,.2,1); transform: translate(10px, -10px); }
+[data-tema="escuro"] .sol-lua .sombra-lua { transform: translate(0, 0); }
+
+/* chave de idioma com bandeiras */
+.idioma { position: relative; display: inline-flex; padding: 3px; border-radius: 999px; }
+.idioma .trilho-sel {
+  position: absolute; top: 3px; left: 3px; width: 28px; height: 28px; border-radius: 50%; background: var(--fundo);
+  box-shadow: 0 2px 8px rgba(0,0,0,.18); transition: transform .45s cubic-bezier(.5,1.6,.4,1);
+}
+.idioma[data-ativo="en"] .trilho-sel { transform: translateX(28px); }
+.idioma button { position: relative; z-index: 1; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; }
+.idioma svg { width: 20px; height: 20px; border-radius: 50%; transition: transform .3s, filter .3s; }
+.idioma button[aria-pressed="false"] svg { filter: grayscale(.85) opacity(.55); transform: scale(.85); }
+
+/* ---------- menu em pílula, embaixo ---------- */
+.menu {
+  position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 30;
+  display: flex; gap: 2px; padding: 5px; border-radius: 999px; max-width: calc(100% - 24px); overflow-x: auto; scrollbar-width: none;
+}
+.menu::-webkit-scrollbar { display: none; }
+.menu a { text-decoration: none; padding: 9px 15px; border-radius: 999px; font-size: 13px; font-weight: 500; white-space: nowrap; transition: background .25s, color .25s; }
+.menu a.ativo { background: var(--texto); color: var(--fundo); }
+
+/* ---------- fundo que reage ao mouse: grade de pontos + brilho suave ---------- */
+#fundoPontos { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.brilho-fundo {
+  position: fixed; left: 0; top: 0; z-index: 0; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%;
+  pointer-events: none; opacity: 0; transition: opacity .8s;
+  background: radial-gradient(circle, rgba(47,107,255,.10) 0%, rgba(0,179,155,.06) 35%, rgba(255,255,255,0) 68%);
+}
+[data-tema="escuro"] .brilho-fundo { background: radial-gradient(circle, rgba(111,151,255,.14) 0%, rgba(47,224,196,.07) 35%, rgba(0,0,0,0) 68%); }
+.brilho-fundo.ligado { opacity: 1; }
+
+/* ---------- retângulos interativos: inclinam, acendem a borda e ganham luz onde o mouse está ---------- */
+.interativo { position: relative; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .4s; }
+.interativo.sobre { transition: transform .12s linear, box-shadow .4s; }
+.interativo::before {   /* luz interna */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.55), rgba(255,255,255,0) 60%);
+}
+[data-tema="escuro"] .interativo::before { background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.07), rgba(255,255,255,0) 60%); }
+.interativo::after {    /* borda que acende perto do mouse */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 3; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--acento), rgba(0,179,155,.6) 35%, transparent 65%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.interativo.sobre::before, .interativo.sobre::after { opacity: 1; }
+.interativo > * { position: relative; z-index: 1; }
+.so-luz { position: relative; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+.so-luz.sobre { transition: transform .12s linear; }
+.so-luz::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(47,107,255,.09), rgba(47,107,255,0) 65%);
+}
+.so-luz.sobre::before { opacity: 1; }
+.so-luz > * { position: relative; }
+.etapa.sobre { box-shadow: inset 0 1px 0 var(--vidro-borda), 0 30px 60px rgba(30,25,15,.14); }
+.tag { transition: transform .3s cubic-bezier(.2,.8,.2,1), background .3s, border-color .3s; }
+.tag:hover { background: var(--texto); color: var(--fundo); border-color: var(--texto); }
+
+/* ---------- estrutura ---------- */
+main { position: relative; z-index: 1; }
+section { position: relative; padding: 130px clamp(18px, 4vw, 48px); }
+.largura { max-width: 1240px; margin: 0 auto; }
+.secao-topo { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--linha); padding-top: 14px; margin-bottom: 46px; color: var(--suave); }
+h1, h2, h3 { margin: 0; letter-spacing: -.035em; line-height: .98; font-weight: 700; }
+h2 { font-size: clamp(40px, 6.4vw, 92px); }
+.suave { color: var(--suave); }
+
+/* ---------- abertura ---------- */
+.abertura { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 120px; }
+.abertura h1 { font-size: clamp(54px, 11.5vw, 184px); font-weight: 800; letter-spacing: -.055em; }
+.abertura h1 .linha { display: block; overflow: hidden; padding-bottom: .04em; }
+.abertura h1 .linha span { display: inline-block; }
+.abertura h1 em { font-style: normal; color: var(--acento); }
+.abertura .baixo { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; margin-top: 40px; align-items: end; }
+.abertura .lead { font-size: clamp(18px, 1.7vw, 23px); max-width: 560px; margin: 0; }
+.abertura .tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.tag { padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; border: 1px solid var(--linha); }
+@media (max-width: 760px) { .abertura .baixo { grid-template-columns: 1fr; } .abertura .tags { justify-content: flex-start; } }
+
+/* ---------- como eu penso ---------- */
+.conta {
+  font-size: clamp(70px, 15vw, 230px); font-weight: 800; letter-spacing: -.06em; line-height: 1; text-align: center; position: relative;
+  font-variant-numeric: tabular-nums; margin: 20px 0 70px;
+}
+.conta .anotacao {
+  position: absolute; font-family: var(--mono); font-size: clamp(11px, 1vw, 13px); letter-spacing: .02em; font-weight: 400;
+  text-transform: uppercase; color: var(--acento); white-space: nowrap; padding: 6px 10px; border-radius: 999px; line-height: 1.2;
+}
+.conta .anotacao::before { content: ""; position: absolute; width: 1px; height: 46px; background: var(--acento); opacity: .5; }
+.conta .a1 { left: 4%; top: -14%; } .conta .a1::before { left: 70%; top: 100%; }
+.conta .a2 { right: 6%; top: -6%; } .conta .a2::before { left: 20%; top: 100%; }
+.conta .a3 { right: 14%; bottom: -26%; } .conta .a3::before { left: 50%; bottom: 100%; }
+.etapas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.etapa { padding: 30px; border-radius: 24px; }
+.etapa .n { font-family: var(--mono); font-size: 12px; color: var(--acento); }
+.etapa h3 { font-size: 30px; margin: 14px 0 12px; }
+.etapa p { margin: 0 0 14px; color: var(--suave); }
+.etapa ul { margin: 0; padding: 0; list-style: none; }
+.etapa li { padding: 8px 0; border-top: 1px solid var(--linha); font-size: 15px; }
+@media (max-width: 900px) {
+  .etapas { grid-template-columns: 1fr; }
+  .conta .anotacao { position: static; display: inline-block; margin: 4px; }
+  .conta .anotacao::before { display: none; }
+  .conta .anotacoes { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
+}
+
+/* ---------- projetos: baralho de cartões que avança com a rolagem ---------- */
+.baralho-palco { position: relative; height: min(74vh, 640px); margin-top: 10px; }
+.carta { position: absolute; inset: 0; border-radius: 30px; overflow: hidden; display: grid; grid-template-columns: 1.05fr 1fr; will-change: transform;
+  background: var(--fundo-2); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.carta .veu { position: absolute; inset: 0; background: var(--texto); opacity: 0; pointer-events: none; z-index: 2; }
+.carta .capa { position: relative; display: grid; place-items: center; overflow: hidden; }
+.carta .capa .grande { font-size: clamp(90px, 13vw, 170px); filter: drop-shadow(0 20px 30px rgba(0,0,0,.18)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.carta .capa .numero { position: absolute; top: 22px; left: 26px; font-family: var(--mono); font-size: 12px; opacity: .7; }
+.carta .info { padding: clamp(24px, 3.4vw, 46px); display: flex; flex-direction: column; background: var(--fundo-2); }
+.carta h3 { font-size: clamp(30px, 3.4vw, 48px); margin: 12px 0 14px; }
+.carta p { color: var(--suave); margin: 0 0 18px; max-width: 460px; }
+.carta .ad { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+.carta .ad div { padding: 14px 16px; border-radius: 16px; border: 1px solid var(--linha); font-size: 14px; }
+.carta .ad b { display: block; font-family: var(--mono); font-weight: 500; font-size: 11px; text-transform: uppercase; margin-bottom: 6px; }
+.carta .ad .a b { color: #e0663f; } .carta .ad .d b { color: var(--acento-2); }
+.carta .ler { margin-top: 18px; font-weight: 600; text-decoration: none; display: inline-flex; gap: 8px; }
+.carta .ler span { transition: transform .3s; } .carta .ler:hover span { transform: translateX(6px); }
+.carta .ficticio { font-size: 12px; color: var(--suave); margin: 10px 0 0; }
+.c1 .capa { background: linear-gradient(135deg, #ffd9ec, #cfe3ff); }
+.c2 .capa { background: linear-gradient(135deg, #dff5d6, #c7e2ff); }
+.c3 .capa { background: linear-gradient(135deg, #2a2440, #5b3fb0); color: #fff; }
+.c4 .capa { background: linear-gradient(135deg, #d7fff4, #ffe9b8); }
+[data-tema="escuro"] .c1 .capa { background: linear-gradient(135deg, #5a2b48, #23395f); }
+[data-tema="escuro"] .c2 .capa { background: linear-gradient(135deg, #24452a, #1f3b5e); }
+[data-tema="escuro"] .c4 .capa { background: linear-gradient(135deg, #154a40, #5a4720); }
+/* sem GSAP, sem animação ou no celular: cartões empilhados normalmente */
+.sem-baralho .baralho-palco { height: auto; }
+.sem-baralho .carta { position: relative; margin-bottom: 22px; }
+@media (max-width: 860px) {
+  .baralho-palco { height: auto; }
+  .carta { position: relative; grid-template-columns: 1fr; margin-bottom: 18px; }
+  .carta .capa { height: 210px; }
+  .carta .ad { grid-template-columns: 1fr; }
+}
+
+/* ---------- trajetória em grade ---------- */
+.grade-traj { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--linha); }
+.marco { padding: 22px 18px 26px 0; border-right: 1px solid var(--linha); position: relative; border-radius: 14px; }
+.marco:last-child { border-right: 0; }
+.marco + .marco { padding-left: 18px; }
+.marco .quando { font-family: var(--mono); font-size: 12px; color: var(--acento); }
+.marco h3 { font-size: 24px; margin: 30px 0 10px; letter-spacing: -.03em; line-height: 1.05; }
+.marco p { color: var(--suave); font-size: 15px; margin: 0 0 14px; }
+.marco .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.marco .chips span { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 6px; background: var(--fundo-2); }
+.marco::after { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--acento); transition: width 1.2s cubic-bezier(.2,.8,.2,1) var(--atraso, 0s); }
+.marco.visto::after { width: 100%; }
+@media (max-width: 980px) { .grade-traj { grid-template-columns: 1fr 1fr; } .marco { border-bottom: 1px solid var(--linha); } .marco:nth-child(2n) { border-right: 0; } }
+@media (max-width: 560px) { .grade-traj { grid-template-columns: 1fr; } .marco { border-right: 0; padding-left: 0 !important; } }
+
+/* ---------- contato ---------- */
+.contato h2 { font-size: clamp(46px, 9vw, 150px); }
+.contato .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+.botao {
+  display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px; border-radius: 999px; font-weight: 600; text-decoration: none;
+  transition: transform .3s cubic-bezier(.2,.8,.2,1), background .3s;
+}
+.botao.cheio { background: var(--texto); color: var(--fundo); }
+footer { position: relative; z-index: 1; padding: 30px clamp(18px, 4vw, 48px) 110px; color: var(--suave); font-size: 13px; }
+footer .largura { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; border-top: 1px solid var(--linha); padding-top: 18px; }
+
+/* entrada: só escondo se o GSAP carregou */
+.anim .surge { opacity: 0; transform: translateY(36px); }
+.anim .abertura h1 .linha > span { transform: translateY(105%); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  #fundoPontos, .brilho-fundo { display: none; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="fundoPontos" aria-hidden="true"></canvas>
+<div class="brilho-fundo" aria-hidden="true"></div>
+
+<!-- ================= BARRA DE CIMA ================= -->
+<header class="topo">
+  <a class="nome" href="#inicio"><i></i>Rafael Florencio</a>
+  <span class="meio mono" data-t="topo.meio">Design · Dados · Automação</span>
+  <div class="direita">
+    <span class="relogio mono" id="relogio">BRT --:--</span>
+    <button class="chave vidro" id="chaveTema" type="button" aria-label="Alternar tema claro/escuro">
+      <span class="bolinha">
+        <svg class="sol-lua" viewBox="0 0 24 24" aria-hidden="true">
+          <mask id="mascaraLua"><rect width="24" height="24" fill="white"/><circle class="sombra-lua" cx="16" cy="8" r="7" fill="black"/></mask>
+          <circle cx="12" cy="12" r="6" fill="currentColor" mask="url(#mascaraLua)"/>
+          <g class="raios" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="1.5" x2="12" y2="3.5"/><line x1="12" y1="20.5" x2="12" y2="22.5"/>
+            <line x1="1.5" y1="12" x2="3.5" y2="12"/><line x1="20.5" y1="12" x2="22.5" y2="12"/>
+            <line x1="4.6" y1="4.6" x2="6" y2="6"/><line x1="18" y1="18" x2="19.4" y2="19.4"/>
+            <line x1="4.6" y1="19.4" x2="6" y2="18"/><line x1="18" y1="6" x2="19.4" y2="4.6"/>
+          </g>
+        </svg>
+      </span>
+    </button>
+    <div class="idioma vidro" id="idioma" data-ativo="pt" role="group" aria-label="Idioma / Language">
+      <span class="trilho-sel" aria-hidden="true"></span>
+      <button type="button" data-lang="pt" aria-pressed="true" aria-label="Português">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#009c3b"/><path d="M20 6 36 20 20 34 4 20z" fill="#ffdf00"/><circle cx="20" cy="20" r="8.2" fill="#002776"/><path d="M12.2 18.4c5-1.3 10.6-.6 15.5 2.2" stroke="#fff" stroke-width="1.6" fill="none"/></svg>
+      </button>
+      <button type="button" data-lang="en" aria-pressed="false" aria-label="English">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#012169"/><path d="M0 0 40 40M40 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 40 40M40 0 0 40" stroke="#c8102e" stroke-width="3"/><path d="M20 0v40M0 20h40" stroke="#fff" stroke-width="12"/><path d="M20 0v40M0 20h40" stroke="#c8102e" stroke-width="7"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="menu vidro" aria-label="Seções">
+  <a href="#inicio" class="ativo" data-t="menu.inicio">Início</a>
+  <a href="#penso" data-t="menu.penso">Como eu penso</a>
+  <a href="#projetos" data-t="menu.projetos">Projetos</a>
+  <a href="#trajetoria" data-t="menu.trajetoria">Trajetória</a>
+  <a href="#contato" data-t="menu.contato">Contato</a>
+</nav>
+
+<main>
+  <!-- ================= ABERTURA ================= -->
+  <section class="abertura" id="inicio">
+    <div class="largura">
+      <h1>
+        <span class="linha"><span data-t="hero.l1">A conta é</span></span>
+        <span class="linha"><span><em data-t="hero.l2">a parte fácil.</em></span></span>
+      </h1>
+      <div class="baixo">
+        <p class="lead surge" data-t="hero.lead">Difícil é descobrir qual conta fazer, e o que fazer com o resultado. Eu olho para o “sempre foi assim” e pergunto: como dá para melhorar? Dá para automatizar?</p>
+        <div class="tags surge">
+          <span class="tag" data-t="tag.1">Resolução de problemas</span>
+          <span class="tag">BI</span>
+          <span class="tag" data-t="tag.2">Automação</span>
+          <span class="tag">Design</span>
+          <span class="tag" data-t="tag.3">Produto com IA</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMO EU PENSO ================= -->
+  <section id="penso">
+    <div class="largura">
+      <div class="secao-topo mono"><span>01</span><span data-t="penso.rotulo">Como eu penso</span></div>
+      <div class="conta surge" aria-label="2 + 2 = 4">
+        <span>2 + 2 = 4</span>
+        <div class="anotacoes">
+          <span class="anotacao a1 vidro" data-t="penso.q1">Por que essa conta?</span>
+          <span class="anotacao a2 vidro" data-t="penso.q2">De onde vem o 2?</span>
+          <span class="anotacao a3 vidro" data-t="penso.q3">E depois do 4?</span>
+        </div>
+      </div>
+      <p class="suave surge" style="text-align:center;max-width:620px;margin:0 auto 70px;font-size:19px" data-t="penso.lead">Qualquer calculadora faz a conta. O valor está no que vem antes e no que vem depois.</p>
+      <div class="etapas">
+        <article class="etapa vidro surge">
+          <span class="n" data-t="penso.e1.n">01 — ANTES</span>
+          <h3 data-t="penso.e1.t">Entender o problema</h3>
+          <p data-t="penso.e1.p">Descobrir o que a pessoa precisa de verdade, que nem sempre é o que ela pediu.</p>
+          <ul><li data-t="penso.e1.a">Questionar o “sempre foi assim”</li><li data-t="penso.e1.b">Mapear de onde vem cada número</li><li data-t="penso.e1.c">Definir o que é “dar certo”</li></ul>
+        </article>
+        <article class="etapa vidro surge">
+          <span class="n" data-t="penso.e2.n">02 — DURANTE</span>
+          <h3 data-t="penso.e2.t">Construir rápido</h3>
+          <p data-t="penso.e2.p">BI, automação ou app. Uso IA para construir e deixo claro o que foi meu e o que foi dela.</p>
+          <ul><li data-t="penso.e2.a">Decidir e priorizar</li><li data-t="penso.e2.b">Recusar sugestões ruins</li><li data-t="penso.e2.c">Entregar em versões testadas</li></ul>
+        </article>
+        <article class="etapa vidro surge">
+          <span class="n" data-t="penso.e3.n">03 — DEPOIS</span>
+          <h3 data-t="penso.e3.t">Garantir que funciona</h3>
+          <p data-t="penso.e3.p">Conferir contra uma fonte de verdade, prevenir problemas e documentar para quem vem depois.</p>
+          <ul><li data-t="penso.e3.a">Testar o que quebra</li><li data-t="penso.e3.b">Controles que avisam</li><li data-t="penso.e3.c">Documentação que outro segue</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJETOS (baralho) ================= -->
+  <section id="projetos" class="projetos">
+    <div class="largura">
+      <div class="secao-topo mono"><span>02</span><span data-t="proj.rotulo">Projetos</span></div>
+      <h2 class="surge" data-t="proj.titulo">Problemas que viraram solução</h2>
+      <p class="suave surge" style="max-width:600px;font-size:19px;margin:22px 0 50px" data-t="proj.lead">Cada projeto contado do mesmo jeito: o problema, o que eu decidi, o que deu errado no caminho e o resultado.</p>
+      <div class="baralho-palco" id="baralho">
+        <article class="carta vidro c1"><span class="veu"></span>
+          <div class="capa"><span class="numero">01</span><span class="grande">🎈</span></div>
+          <div class="info">
+            <span class="mono suave" data-t="proj.p1.tag">Site · Apps Script · testes de carga</span>
+            <h3 data-t="proj.p1.t">Convite com confirmação e lista de presentes</h3>
+            <p data-t="proj.p1.p">Um convite interativo, de graça, com respostas caindo numa planilha e presentes que não se repetem.</p>
+            <div class="ad">
+              <div class="a"><b data-t="comum.antes">Antes</b><span data-t="proj.p1.a">App pronto, em inglês, sem controle dos presentes</span></div>
+              <div class="d"><b data-t="comum.depois">Depois</b><span data-t="proj.p1.d">Site próprio que aguentou 12 confirmações no mesmo segundo</span></div>
+            </div>
+            <a class="ler" href="#"><em style="font-style:normal" data-t="comum.ler">Estudo de caso em breve</em><span>→</span></a>
+          </div>
+        </article>
+        <article class="carta vidro c2"><span class="veu"></span>
+          <div class="capa"><span class="numero">02</span><span class="grande">🛋️</span></div>
+          <div class="info">
+            <span class="mono suave" data-t="proj.p2.tag">Produto · geometria · IA de imagem</span>
+            <h3 data-t="proj.p2.t">Guia de layout por foto</h3>
+            <p data-t="proj.p2.p">Transforma a foto de um cômodo num espaço medido, para posicionar móveis em escala e gerar imagens mobiliadas.</p>
+            <div class="ad">
+              <div class="a"><b data-t="comum.antes">Antes</b><span data-t="proj.p2.a">IA de imagem errava onde ficava cada móvel</span></div>
+              <div class="d"><b data-t="comum.depois">Depois</b><span data-t="proj.p2.d">Câmera calculada a 2% da planta real</span></div>
+            </div>
+            <a class="ler" href="#"><em style="font-style:normal" data-t="comum.ler">Estudo de caso em breve</em><span>→</span></a>
+          </div>
+        </article>
+        <article class="carta vidro c3"><span class="veu"></span>
+          <div class="capa"><span class="numero">03</span><span class="grande">⏱️</span></div>
+          <div class="info">
+            <span class="mono suave" data-t="proj.p3.tag">App Windows · Python · produto</span>
+            <h3>Lapso</h3>
+            <p data-t="proj.p3.p">Cronômetro que marca o tempo sozinho quando uma região da tela muda. Nasceu de esperar o BI atualizar.</p>
+            <div class="ad">
+              <div class="a"><b data-t="comum.antes">Antes</b><span data-t="proj.p3.a">Ficar olhando a tela para saber quanto demorou</span></div>
+              <div class="d"><b data-t="comum.depois">Depois</b><span data-t="proj.p3.d">Marcações automáticas, mesmo com a janela coberta</span></div>
+            </div>
+            <a class="ler" href="#"><em style="font-style:normal" data-t="comum.ler">Estudo de caso em breve</em><span>→</span></a>
+          </div>
+        </article>
+        <article class="carta vidro c4"><span class="veu"></span>
+          <div class="capa"><span class="numero">04</span><span class="grande">📊</span></div>
+          <div class="info">
+            <span class="mono suave" data-t="proj.p4.tag">BI · regra de negócio · qualidade de dados</span>
+            <h3 data-t="proj.p4.t">Painel de inadimplência de uma varejista</h3>
+            <p data-t="proj.p4.p">Uma regra de provisão que vivia em planilha virou painel, com controles que avisam quando a base vem incompleta.</p>
+            <div class="ad">
+              <div class="a"><b data-t="comum.antes">Antes</b><span data-t="proj.p4.a">[a definir com você]</span></div>
+              <div class="d"><b data-t="comum.depois">Depois</b><span data-t="proj.p4.d">[a definir com você]</span></div>
+            </div>
+            <p class="ficticio" data-t="proj.p4.aviso">Dados e nomes fictícios: o projeto é real, os números não.</p>
+            <a class="ler" href="#"><em style="font-style:normal" data-t="comum.ler">Estudo de caso em breve</em><span>→</span></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TRAJETÓRIA ================= -->
+  <section id="trajetoria">
+    <div class="largura">
+      <div class="secao-topo mono"><span>03</span><span data-t="traj.rotulo">Trajetória</span></div>
+      <h2 class="surge" style="margin-bottom:50px" data-t="traj.titulo">Do design aos dados</h2>
+      <div class="grade-traj">
+        <div class="marco"><span class="quando">2015</span><h3 data-t="traj.m1.t">Design</h3><p data-t="traj.m1.p">Vídeo, imagem e animação. A forma muda como as pessoas entendem a informação.</p><div class="chips"><span data-t="traj.m1.c1">Vídeo</span><span data-t="traj.m1.c2">Animação</span></div></div>
+        <div class="marco"><span class="quando" data-t="traj.m2.q">~7 ANOS</span><h3 data-t="traj.m2.t">Financeiro e administrativo</h3><p data-t="traj.m2.p">Contas a pagar, relatórios e fluxo de caixa. Um número errado custa caro.</p><div class="chips"><span>SAP</span><span>Excel</span></div></div>
+        <div class="marco"><span class="quando" data-t="traj.m3.q">AUTOMAÇÃO</span><h3 data-t="traj.m3.t">Tirar o manual do caminho</h3><p data-t="traj.m3.p">Validação de lançamentos, boleto e PIX automáticos nos títulos, leitor de boletos.</p><div class="chips"><span>Python</span><span>Power Automate</span></div></div>
+        <div class="marco"><span class="quando">BI</span><h3 data-t="traj.m4.t">Dados para decidir</h3><p data-t="traj.m4.p">Painéis de cobrança e inadimplência, regras de negócio no BI, controles de qualidade.</p><div class="chips"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Databricks</span></div></div>
+        <div class="marco"><span class="quando" data-t="traj.m5.q">AGORA</span><h3 data-t="traj.m5.t">Produto com IA</h3><p data-t="traj.m5.p">Apps e sites construídos com IA sob minha direção: eu defino, decido, testo e valido.</p><div class="chips"><span>Claude</span><span>GitHub</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTATO ================= -->
+  <section id="contato" class="contato">
+    <div class="largura">
+      <div class="secao-topo mono"><span>04</span><span data-t="cont.rotulo">Contato</span></div>
+      <h2 class="surge" data-t="cont.titulo">Tem um “sempre foi assim” aí?</h2>
+      <div class="links surge">
+        <a class="botao cheio" href="#" data-t="cont.linkedin">LinkedIn ↗</a>
+        <a class="botao vidro" href="#" data-t="cont.email">E-mail ↗</a>
+        <a class="botao vidro" href="#" data-t="cont.cv">Currículo (PDF) ↓</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="largura">
+    <span data-t="rodape.ia">Construído com IA (Claude) sob minha direção: conceito, conteúdo, decisões e testes são meus.</span>
+    <span>© 2026 Rafael Florencio</span>
+  </div>
+</footer>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const reduzir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const temMouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+/* ========== TEMA CLARO / ESCURO ========== */
+$("#chaveTema").addEventListener("click", () => {
+  const novo = document.documentElement.dataset.tema === "escuro" ? "claro" : "escuro";
+  document.documentElement.dataset.tema = novo;
+  try { localStorage.setItem("tema", novo); } catch (e) {}
+});
+
+/* ========== IDIOMA (o português fica no HTML; o inglês aqui) ========== */
+const EN = {
+  "topo.meio": "Design · Data · Automation",
+  "menu.inicio": "Home", "menu.penso": "How I think", "menu.projetos": "Projects", "menu.trajetoria": "Journey", "menu.contato": "Contact",
+  "hero.l1": "The math is", "hero.l2": "the easy part.",
+  "hero.lead": "The hard part is figuring out which math to do, and what to do with the result. I look at “it’s always been this way” and ask: how can we make it better? Can we automate it?",
+  "tag.1": "Problem solving", "tag.2": "Automation", "tag.3": "AI-built products",
+  "penso.rotulo": "How I think", "penso.q1": "Why this math?", "penso.q2": "Where does the 2 come from?", "penso.q3": "And after the 4?",
+  "penso.lead": "Any calculator can do the math. The value is in what comes before and after.",
+  "penso.e1.n": "01 — BEFORE", "penso.e1.t": "Understand the problem", "penso.e1.p": "Find out what people really need, which isn’t always what they asked for.",
+  "penso.e1.a": "Question “it’s always been this way”", "penso.e1.b": "Map where each number comes from", "penso.e1.c": "Define what “success” means",
+  "penso.e2.n": "02 — DURING", "penso.e2.t": "Build fast", "penso.e2.p": "Dashboard, automation or app. I build with AI and I’m clear about what was mine and what was the AI’s.",
+  "penso.e2.a": "Decide and prioritize", "penso.e2.b": "Turn down bad suggestions", "penso.e2.c": "Ship tested versions",
+  "penso.e3.n": "03 — AFTER", "penso.e3.t": "Make sure it works", "penso.e3.p": "Check against a source of truth, prevent problems and document for whoever comes next.",
+  "penso.e3.a": "Test what breaks", "penso.e3.b": "Controls that warn", "penso.e3.c": "Docs someone else can follow",
+  "proj.rotulo": "Projects", "proj.titulo": "Problems that became solutions",
+  "proj.lead": "Every project told the same way: the problem, what I decided, what went wrong along the way, and the result.",
+  "proj.p1.tag": "Website · Apps Script · load testing", "proj.p1.t": "Invitation with RSVP and gift registry",
+  "proj.p1.p": "An interactive invitation, free to run, with answers landing in a spreadsheet and gifts that never repeat.",
+  "proj.p1.a": "Ready-made app, in English, no control over gifts", "proj.p1.d": "Own site that handled 12 RSVPs in the same second",
+  "proj.p2.tag": "Product · geometry · image AI", "proj.p2.t": "Photo-based layout guide",
+  "proj.p2.p": "Turns a photo of a room into a measured space, to place furniture to scale and generate furnished images.",
+  "proj.p2.a": "Image AI got furniture placement wrong", "proj.p2.d": "Camera position within 2% of the real floor plan",
+  "proj.p3.tag": "Windows app · Python · product", "proj.p3.p": "A stopwatch that logs time by itself when a screen region changes. Born from waiting for BI refreshes.",
+  "proj.p3.a": "Staring at the screen to know how long it took", "proj.p3.d": "Automatic marks, even with the window covered",
+  "proj.p4.tag": "BI · business rules · data quality", "proj.p4.t": "Delinquency dashboard for a retailer",
+  "proj.p4.p": "A provisioning rule that lived in spreadsheets became a dashboard, with controls that warn when the data arrives incomplete.",
+  "proj.p4.a": "[to define with you]", "proj.p4.d": "[to define with you]", "proj.p4.aviso": "Fictional data and names: the project is real, the numbers aren’t.",
+  "comum.antes": "Before", "comum.depois": "After", "comum.ler": "Case study coming soon",
+  "traj.rotulo": "Journey", "traj.titulo": "From design to data",
+  "traj.m1.t": "Design", "traj.m1.p": "Video, imaging and animation. Form changes how people understand information.", "traj.m1.c1": "Video", "traj.m1.c2": "Animation",
+  "traj.m2.q": "~7 YEARS", "traj.m2.t": "Finance & administration", "traj.m2.p": "Accounts payable, reports and cash flow. A wrong number is expensive.",
+  "traj.m3.q": "AUTOMATION", "traj.m3.t": "Getting manual work out of the way", "traj.m3.p": "Entry validation, automatic bank slip and PIX on payables, a bank slip reader.",
+  "traj.m4.t": "Data to decide", "traj.m4.p": "Collections and delinquency dashboards, business rules in BI, quality controls.",
+  "traj.m5.q": "NOW", "traj.m5.t": "Products with AI", "traj.m5.p": "Apps and sites built with AI under my direction: I define, decide, test and validate.",
+  "cont.rotulo": "Contact", "cont.titulo": "Got an “it’s always been this way”?",
+  "cont.linkedin": "LinkedIn ↗", "cont.email": "Email ↗", "cont.cv": "Résumé (PDF) ↓",
+  "rodape.ia": "Built with AI (Claude) under my direction: concept, content, decisions and testing are mine."
+};
+const PT = {};
+document.querySelectorAll("[data-t]").forEach((el) => { PT[el.dataset.t] = el.textContent; });
+function idioma(lang) {
+  document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
+  document.querySelectorAll("[data-t]").forEach((el) => { const k = el.dataset.t; el.textContent = lang === "en" ? (EN[k] ?? PT[k]) : PT[k]; });
+  $("#idioma").dataset.ativo = lang;
+  document.querySelectorAll("#idioma button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  try { localStorage.setItem("idioma", lang); } catch (e) {}
+  if (window.ScrollTrigger) ScrollTrigger.refresh();
+}
+document.querySelectorAll("#idioma button").forEach((b) => b.addEventListener("click", () => idioma(b.dataset.lang)));
+(() => {
+  let salvo = null; try { salvo = localStorage.getItem("idioma"); } catch (e) {}
+  const lang = salvo || ((navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en");
+  if (lang === "en") idioma("en");
+})();
+
+/* ========== BARRA DE CIMA GANHA FUNDO AO ROLAR ========== */
+(function () {
+  const topo = $(".topo");
+  const ver = () => topo.classList.toggle("rolou", scrollY > 40);
+  addEventListener("scroll", ver, { passive: true }); ver();
+})();
+
+/* ========== RELÓGIO (horário de Brasília) ========== */
+(function () {
+  const el = $("#relogio");
+  const fmt = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" });
+  const tic = () => { el.textContent = "BRT " + fmt.format(new Date()); };
+  tic(); setInterval(tic, 15000);
+})();
+
+/* ========== MENU: marca a seção visível ========== */
+(function () {
+  const links = [...document.querySelectorAll(".menu a")];
+  const obs = new IntersectionObserver((ents) => ents.forEach((e) => {
+    if (e.isIntersecting) links.forEach((a) => a.classList.toggle("ativo", a.getAttribute("href") === "#" + e.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  document.querySelectorAll("main section[id]").forEach((s) => obs.observe(s));
+})();
+
+/* ========== FUNDO: grade de pontos que reage ao mouse + brilho que segue com atraso ========== */
+(function fundo() {
+  if (reduzir) return;
+  const cv = $("#fundoPontos"), ctx = cv.getContext("2d"), brilho = $(".brilho-fundo");
+  const ESP = 26;                       // espaço entre pontos
+  let w, h, dpr, mx = -9999, my = -9999, sx = -9999, sy = -9999, ativo = false, parado = 0;
+  function ajustar() {
+    dpr = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight;
+    cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); desenhar();
+  }
+  function desenhar() {
+    ctx.clearRect(0, 0, w, h);
+    const cor = getComputedStyle(document.documentElement).getPropertyValue("--texto").trim() || "#141414";
+    const acento = getComputedStyle(document.documentElement).getPropertyValue("--acento").trim() || "#2f6bff";
+    const R = 170;                      // raio de influência do mouse
+    const desl = (scrollY * .15) % ESP; // a grade desliza devagar com a rolagem (paralaxe)
+    for (let y = -ESP + (ESP - desl); y < h + ESP; y += ESP) {
+      for (let x = ESP / 2; x < w; x += ESP) {
+        const dx = x - sx, dy = y - sy, d = Math.sqrt(dx * dx + dy * dy);
+        const k = d < R ? 1 - d / R : 0;             // 0 longe … 1 perto
+        const e = k * k * (3 - 2 * k);               // suaviza
+        // perto do mouse: ponto maior, mais forte e levemente empurrado para fora
+        const px = x + (d > 0 ? dx / d : 0) * e * 6, py = y + (d > 0 ? dy / d : 0) * e * 6;
+        ctx.globalAlpha = .10 + e * .45;
+        ctx.fillStyle = e > .15 ? acento : cor;
+        ctx.beginPath(); ctx.arc(px, py, .9 + e * 1.6, 0, 6.283); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  function quadro() {
+    // a influência segue o mouse com atraso (fica "líquido" sem ser uma gota)
+    sx += (mx - sx) * .12; sy += (my - sy) * .12;
+    brilho.style.transform = `translate(${sx}px, ${sy}px)`;
+    desenhar();
+    if (Math.abs(mx - sx) + Math.abs(my - sy) > .5) parado = 0; else parado++;
+    if (parado < 20) requestAnimationFrame(quadro); else ativo = false;   // para de desenhar quando o mouse para
+  }
+  const acordar = () => { if (!ativo) { ativo = true; parado = 0; requestAnimationFrame(quadro); } };
+  addEventListener("pointermove", (e) => {
+    if (sx < -5000) { sx = e.clientX; sy = e.clientY; }
+    mx = e.clientX; my = e.clientY; brilho.classList.add("ligado"); acordar();
+  }, { passive: true });
+  document.addEventListener("mouseleave", () => { mx = my = -9999; brilho.classList.remove("ligado"); acordar(); });
+  addEventListener("scroll", () => { if (!ativo) desenhar(); }, { passive: true });
+  new MutationObserver(desenhar).observe(document.documentElement, { attributes: true, attributeFilter: ["data-tema"] });
+  addEventListener("resize", ajustar);
+  ajustar();
+})();
+
+/* ========== RETÂNGULOS INTERATIVOS ========== */
+if (temMouse && !reduzir) {
+  // etapas e colunas da trajetória: inclinam; cartas de projeto: só luz e borda (o GSAP já mexe nelas)
+  document.querySelectorAll(".etapa").forEach((el) => el.classList.add("interativo", "inclina"));
+  document.querySelectorAll(".marco").forEach((el) => el.classList.add("so-luz", "inclina"));
+  document.querySelectorAll(".carta").forEach((el) => el.classList.add("interativo"));
+  document.querySelectorAll(".interativo, .so-luz").forEach((el) => {
+    const forca = el.classList.contains("marco") ? 4 : 7;
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      el.style.setProperty("--mx", x + "px"); el.style.setProperty("--my", y + "px");
+      el.classList.add("sobre");
+      if (el.classList.contains("inclina")) {
+        const px = x / r.width - .5, py = y / r.height - .5;
+        el.style.transform = `perspective(900px) rotateY(${px * forca}deg) rotateX(${-py * forca}deg) translateY(-4px)`;
+      }
+      // capa do projeto: o desenho anda mais que o resto (profundidade)
+      const g = el.querySelector(".capa .grande");
+      if (g) g.style.transform = `translate(${(x / r.width - .5) * 26}px, ${(y / r.height - .5) * 20}px) rotate(${(x / r.width - .5) * 6}deg)`;
+    });
+    el.addEventListener("pointerleave", () => {
+      el.classList.remove("sobre");
+      if (el.classList.contains("inclina")) el.style.transform = "";
+      const g = el.querySelector(".capa .grande"); if (g) g.style.transform = "";
+    });
+  });
+  // botões, chaves e etiquetas "magnéticos"
+  document.querySelectorAll(".botao, .chave, .idioma, .tag").forEach((el) => {
+    const f = el.classList.contains("tag") ? .3 : .18;
+    el.addEventListener("pointermove", (e) => {
+      const r = el.getBoundingClientRect();
+      el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * f}px, ${(e.clientY - r.top - r.height / 2) * f * 1.3}px)`;
+    });
+    el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+  });
+}
+
+/* ========== TRAJETÓRIA: linha que "acende" ao aparecer ========== */
+(function () {
+  const obs = new IntersectionObserver((ents) => ents.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("visto"); obs.unobserve(e.target); } }), { threshold: .4 });
+  document.querySelectorAll(".marco").forEach((m, i) => { m.style.setProperty("--atraso", (i * .12) + "s"); obs.observe(m); });
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  if (!window.gsap || !window.ScrollTrigger || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.body.classList.add("sem-baralho");
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+  document.body.classList.add("anim");
+
+  // título: cada linha sobe de dentro de uma "máscara"
+  gsap.to(".abertura h1 .linha > span", { y: 0, duration: 1.1, ease: "expo.out", stagger: .12, delay: .1 });
+
+  gsap.utils.toArray(".surge").forEach((el) => {
+    gsap.to(el, { opacity: 1, y: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
+  });
+
+  // "2 + 2 = 4": as anotações aparecem e se afastam conforme a rolagem
+  gsap.utils.toArray(".conta .anotacao").forEach((el, i) => {
+    gsap.fromTo(el, { y: 20, opacity: 0 }, { y: i === 2 ? 14 : -14, opacity: 1, ease: "none",
+      scrollTrigger: { trigger: ".conta", start: "top 80%", end: "bottom 30%", scrub: true } });
+  });
+
+  // projetos em baralho (só em telas largas; no celular ficam empilhados)
+  if (innerWidth <= 860) { document.body.classList.add("sem-baralho"); return; }
+  const cartas = gsap.utils.toArray(".carta");
+  cartas.forEach((c, i) => { gsap.set(c, { zIndex: i + 1, yPercent: i === 0 ? 0 : 115, rotate: i === 0 ? 0 : (i % 2 ? 3 : -3) }); });
+  const tl = gsap.timeline({
+    scrollTrigger: { trigger: "#baralho", start: "top 14%", end: () => "+=" + innerHeight * (cartas.length - 1) * .9,
+                     pin: "#projetos", scrub: .7, anticipatePin: 1, invalidateOnRefresh: true }
+  });
+  cartas.forEach((c, i) => {
+    if (i === 0) return;
+    tl.to(c, { yPercent: 0, rotate: 0, duration: 1, ease: "power2.out" }, i - 1);
+    // as cartas que ficaram para trás descem um degrau e escurecem um pouco
+    cartas.slice(0, i).forEach((ant, j) => {
+      tl.to(ant, { scale: 1 - (i - j) * .045, y: -(i - j) * 22, duration: 1, ease: "power2.out" }, i - 1);
+      tl.to(ant.querySelector(".veu"), { opacity: Math.min(.06 * (i - j), .2), duration: 1 }, i - 1);
+    });
+  });
+});
+</script>
+</body>
+</html>
