@@ -54,6 +54,8 @@ body {
 }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; padding: 0; }
+* { cursor: default; }
+a, a *, button, button *, [role="button"], [role="button"] * { cursor: pointer; }
 .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .02em; text-transform: uppercase; }
 
 /* grão bem leve no fundo, para não ficar "chapado" */
@@ -128,14 +130,14 @@ body::before {
 .brilho-fundo {
   position: fixed; left: 0; top: 0; z-index: 0; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%;
   pointer-events: none; opacity: 0; transition: opacity .8s;
-  background: radial-gradient(circle, rgba(47,107,255,.10) 0%, rgba(0,179,155,.06) 35%, rgba(255,255,255,0) 68%);
+  background: radial-gradient(circle, rgba(47,107,255,.06) 0%, rgba(0,179,155,.035) 35%, rgba(255,255,255,0) 68%);
 }
 [data-tema="escuro"] .brilho-fundo { background: radial-gradient(circle, rgba(111,151,255,.14) 0%, rgba(47,224,196,.07) 35%, rgba(0,0,0,0) 68%); }
 .brilho-fundo.ligado { opacity: 1; }
 
 /* ---------- retângulos interativos: inclinam, acendem a borda e ganham luz onde o mouse está ---------- */
 .interativo { position: relative; transform-style: preserve-3d; transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .4s; }
-.interativo.sobre { transition: transform .12s linear, box-shadow .4s; }
+.interativo.sobre { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .4s; }
 .interativo::before {   /* luz interna */
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0; opacity: 0; transition: opacity .35s;
   background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.55), rgba(255,255,255,0) 60%);
@@ -143,14 +145,14 @@ body::before {
 [data-tema="escuro"] .interativo::before { background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.07), rgba(255,255,255,0) 60%); }
 .interativo::after {    /* borda que acende perto do mouse */
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 3; opacity: 0; transition: opacity .35s;
-  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), var(--acento), rgba(0,179,155,.6) 35%, transparent 65%);
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(47,107,255,.55), rgba(0,179,155,.3) 40%, transparent 65%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
 .interativo.sobre::before, .interativo.sobre::after { opacity: 1; }
 .interativo > * { position: relative; z-index: 1; }
 .so-luz { position: relative; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-.so-luz.sobre { transition: transform .12s linear; }
+.so-luz.sobre { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
 .so-luz::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s;
   background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(47,107,255,.09), rgba(47,107,255,0) 65%);
@@ -158,7 +160,7 @@ body::before {
 .so-luz.sobre::before { opacity: 1; }
 .so-luz > * { position: relative; }
 .etapa.sobre { box-shadow: inset 0 1px 0 var(--vidro-borda), 0 30px 60px rgba(30,25,15,.14); }
-.tag { transition: transform .3s cubic-bezier(.2,.8,.2,1), background .3s, border-color .3s; }
+.tag { transition: background .3s, border-color .3s, color .3s; }
 .tag:hover { background: var(--texto); color: var(--fundo); border-color: var(--texto); }
 
 /* ---------- estrutura ---------- */
@@ -215,7 +217,7 @@ h2 { font-size: clamp(40px, 6.4vw, 92px); }
   background: var(--fundo-2); backdrop-filter: none; -webkit-backdrop-filter: none; }
 .carta .veu { position: absolute; inset: 0; background: var(--texto); opacity: 0; pointer-events: none; z-index: 2; }
 .carta .capa { position: relative; display: grid; place-items: center; overflow: hidden; }
-.carta .capa .grande { font-size: clamp(90px, 13vw, 170px); filter: drop-shadow(0 20px 30px rgba(0,0,0,.18)); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.carta .capa .grande { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
 .carta .capa .numero { position: absolute; top: 22px; left: 26px; font-family: var(--mono); font-size: 12px; opacity: .7; }
 .carta .info { padding: clamp(24px, 3.4vw, 46px); display: flex; flex-direction: column; background: var(--fundo-2); }
 .carta h3 { font-size: clamp(30px, 3.4vw, 48px); margin: 12px 0 14px; }
@@ -228,9 +230,23 @@ h2 { font-size: clamp(40px, 6.4vw, 92px); }
 .carta .ler span { transition: transform .3s; } .carta .ler:hover span { transform: translateX(6px); }
 .carta .ficticio { font-size: 12px; color: var(--suave); margin: 10px 0 0; }
 .c1 .capa { background: linear-gradient(135deg, #ffd9ec, #cfe3ff); }
-.c2 .capa { background: linear-gradient(135deg, #dff5d6, #c7e2ff); }
+/* moldura de celular para os vídeos */
+.celular {
+  position: relative; width: min(46%, 230px); aspect-ratio: 390 / 844; border-radius: 34px; padding: 7px; background: #111;
+  box-shadow: 0 30px 60px rgba(20,20,40,.28), inset 0 0 0 1.5px #3a3a3a; transform: rotate(-4deg) translateY(10%);
+}
+.celular video, .celular img { width: 100%; height: 100%; object-fit: cover; border-radius: 28px; display: block; background: #dfe9f7; }
+.celular::before { content: ""; position: absolute; top: 14px; left: 50%; width: 30%; height: 16px; margin-left: -15%; border-radius: 10px; background: #111; z-index: 2; }
+/* capas desenhadas (até chegarem os vídeos) */
+.capa-desenho { width: 78%; max-width: 420px; height: auto; color: var(--texto); }
+.cronometro { font-family: var(--mono); color: #fff; text-align: left; }
+.cronometro .tempo { font-size: clamp(44px, 6vw, 78px); letter-spacing: -.04em; line-height: 1; }
+.cronometro ol { list-style: none; padding: 0; margin: 18px 0 0; font-size: 13px; opacity: .8; }
+.cronometro li { display: flex; justify-content: space-between; gap: 30px; padding: 7px 0; border-top: 1px solid rgba(255,255,255,.18); }
+.cronometro li b { font-weight: 500; color: #b9a6ff; }
+.c2 .capa { background: linear-gradient(135deg, #eef3ea, #e3ecf7); }
 .c3 .capa { background: linear-gradient(135deg, #2a2440, #5b3fb0); color: #fff; }
-.c4 .capa { background: linear-gradient(135deg, #d7fff4, #ffe9b8); }
+.c4 .capa { background: linear-gradient(135deg, #e9f6f2, #f6efe0); }
 [data-tema="escuro"] .c1 .capa { background: linear-gradient(135deg, #5a2b48, #23395f); }
 [data-tema="escuro"] .c2 .capa { background: linear-gradient(135deg, #24452a, #1f3b5e); }
 [data-tema="escuro"] .c4 .capa { background: linear-gradient(135deg, #154a40, #5a4720); }
@@ -390,7 +406,9 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
       <p class="suave surge" style="max-width:600px;font-size:19px;margin:22px 0 50px" data-t="proj.lead">Cada projeto contado do mesmo jeito: o problema, o que eu decidi, o que deu errado no caminho e o resultado.</p>
       <div class="baralho-palco" id="baralho">
         <article class="carta vidro c1"><span class="veu"></span>
-          <div class="capa"><span class="numero">01</span><span class="grande">🎈</span></div>
+          <div class="capa"><span class="numero">01</span>
+            <div class="celular grande"><video src="midia/convite.mp4" poster="midia/convite-capa.jpg" muted loop playsinline preload="none" aria-label="Vídeo: convite sendo usado no celular"></video></div>
+          </div>
           <div class="info">
             <span class="mono suave" data-t="proj.p1.tag">Site · Apps Script · testes de carga</span>
             <h3 data-t="proj.p1.t">Convite com confirmação e lista de presentes</h3>
@@ -403,7 +421,17 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
           </div>
         </article>
         <article class="carta vidro c2"><span class="veu"></span>
-          <div class="capa"><span class="numero">02</span><span class="grande">🛋️</span></div>
+          <div class="capa"><span class="numero">02</span>
+            <svg class="capa-desenho grande" viewBox="0 0 400 300" fill="none" aria-hidden="true">
+              <!-- cômodo em perspectiva, com os "blocos" de móveis do guia -->
+              <path d="M60 40 L150 95 L250 95 L340 40 M150 95 L150 205 L250 205 L250 95 M60 260 L150 205 M340 260 L250 205" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5"/>
+              <path d="M150 150 L250 150 M200 95 L200 205 M105 67 L105 232 M295 67 L295 232" stroke="currentColor" stroke-opacity=".14" stroke-dasharray="3 4"/>
+              <path d="M163 178 L218 178 L232 190 L177 190 Z" fill="#2f6bff" fill-opacity=".55"/><path d="M163 178 L163 168 L218 168 L218 178" fill="#2f6bff" fill-opacity=".35"/>
+              <path d="M226 140 L242 140 L242 186 L226 186 Z" fill="#00b39b" fill-opacity=".5"/>
+              <path d="M116 222 L160 196 L196 214 L152 240 Z" fill="#ff8a3d" fill-opacity=".45"/>
+              <circle cx="200" cy="150" r="3" fill="currentColor"/><text x="208" y="146" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity=".6">1 m</text>
+            </svg>
+          </div>
           <div class="info">
             <span class="mono suave" data-t="proj.p2.tag">Produto · geometria · IA de imagem</span>
             <h3 data-t="proj.p2.t">Guia de layout por foto</h3>
@@ -416,7 +444,12 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
           </div>
         </article>
         <article class="carta vidro c3"><span class="veu"></span>
-          <div class="capa"><span class="numero">03</span><span class="grande">⏱️</span></div>
+          <div class="capa"><span class="numero">03</span>
+            <div class="cronometro grande" aria-hidden="true">
+              <div class="tempo" id="lapsoTempo">00:12:48</div>
+              <ol><li><span>marcação 01</span><b>00:03:12</b></li><li><span>marcação 02</span><b>00:07:55</b></li><li><span>marcação 03</span><b>00:12:48</b></li></ol>
+            </div>
+          </div>
           <div class="info">
             <span class="mono suave" data-t="proj.p3.tag">App Windows · Python · produto</span>
             <h3>Lapso</h3>
@@ -429,7 +462,16 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
           </div>
         </article>
         <article class="carta vidro c4"><span class="veu"></span>
-          <div class="capa"><span class="numero">04</span><span class="grande">📊</span></div>
+          <div class="capa"><span class="numero">04</span>
+            <svg class="capa-desenho grande" viewBox="0 0 400 260" aria-hidden="true">
+              <!-- painel fictício: barras por faixa de atraso + linha de provisão -->
+              <g fill="currentColor" fill-opacity=".14"><rect x="40" y="150" width="34" height="80" rx="4"/><rect x="92" y="120" width="34" height="110" rx="4"/><rect x="144" y="135" width="34" height="95" rx="4"/><rect x="196" y="90" width="34" height="140" rx="4"/><rect x="248" y="70" width="34" height="160" rx="4"/><rect x="300" y="45" width="34" height="185" rx="4"/></g>
+              <polyline points="57,200 109,170 161,176 213,128 265,104 317,70" fill="none" stroke="#2f6bff" stroke-width="2.5"/>
+              <g fill="#2f6bff"><circle cx="57" cy="200" r="4"/><circle cx="109" cy="170" r="4"/><circle cx="161" cy="176" r="4"/><circle cx="213" cy="128" r="4"/><circle cx="265" cy="104" r="4"/><circle cx="317" cy="70" r="4"/></g>
+              <rect x="40" y="18" width="128" height="26" rx="13" fill="#e0663f" fill-opacity=".14"/><text x="54" y="35" font-family="JetBrains Mono, monospace" font-size="11" fill="#e0663f">⚠ base incompleta</text>
+              <text x="40" y="252" font-family="JetBrains Mono, monospace" font-size="10" fill="currentColor" fill-opacity=".5">dados fictícios</text>
+            </svg>
+          </div>
           <div class="info">
             <span class="mono suave" data-t="proj.p4.tag">BI · regra de negócio · qualidade de dados</span>
             <h3 data-t="proj.p4.t">Painel de inadimplência de uma varejista</h3>
@@ -588,7 +630,7 @@ document.querySelectorAll("#idioma button").forEach((b) => b.addEventListener("c
     ctx.clearRect(0, 0, w, h);
     const cor = getComputedStyle(document.documentElement).getPropertyValue("--texto").trim() || "#141414";
     const acento = getComputedStyle(document.documentElement).getPropertyValue("--acento").trim() || "#2f6bff";
-    const R = 170;                      // raio de influência do mouse
+    const R = 150;                      // raio de influência do mouse
     const desl = (scrollY * .15) % ESP; // a grade desliza devagar com a rolagem (paralaxe)
     for (let y = -ESP + (ESP - desl); y < h + ESP; y += ESP) {
       for (let x = ESP / 2; x < w; x += ESP) {
@@ -596,17 +638,17 @@ document.querySelectorAll("#idioma button").forEach((b) => b.addEventListener("c
         const k = d < R ? 1 - d / R : 0;             // 0 longe … 1 perto
         const e = k * k * (3 - 2 * k);               // suaviza
         // perto do mouse: ponto maior, mais forte e levemente empurrado para fora
-        const px = x + (d > 0 ? dx / d : 0) * e * 6, py = y + (d > 0 ? dy / d : 0) * e * 6;
-        ctx.globalAlpha = .10 + e * .45;
+        const px = x + (d > 0 ? dx / d : 0) * e * 3, py = y + (d > 0 ? dy / d : 0) * e * 3;
+        ctx.globalAlpha = .08 + e * .28;
         ctx.fillStyle = e > .15 ? acento : cor;
-        ctx.beginPath(); ctx.arc(px, py, .9 + e * 1.6, 0, 6.283); ctx.fill();
+        ctx.beginPath(); ctx.arc(px, py, .9 + e * 1, 0, 6.283); ctx.fill();
       }
     }
     ctx.globalAlpha = 1;
   }
   function quadro() {
     // a influência segue o mouse com atraso (fica "líquido" sem ser uma gota)
-    sx += (mx - sx) * .12; sy += (my - sy) * .12;
+    sx += (mx - sx) * .08; sy += (my - sy) * .08;
     brilho.style.transform = `translate(${sx}px, ${sy}px)`;
     desenhar();
     if (Math.abs(mx - sx) + Math.abs(my - sy) > .5) parado = 0; else parado++;
@@ -631,7 +673,7 @@ if (temMouse && !reduzir) {
   document.querySelectorAll(".marco").forEach((el) => el.classList.add("so-luz", "inclina"));
   document.querySelectorAll(".carta").forEach((el) => el.classList.add("interativo"));
   document.querySelectorAll(".interativo, .so-luz").forEach((el) => {
-    const forca = el.classList.contains("marco") ? 4 : 7;
+    const forca = el.classList.contains("marco") ? 2 : 4.5;
     el.addEventListener("pointermove", (e) => {
       const r = el.getBoundingClientRect();
       const x = e.clientX - r.left, y = e.clientY - r.top;
@@ -639,11 +681,11 @@ if (temMouse && !reduzir) {
       el.classList.add("sobre");
       if (el.classList.contains("inclina")) {
         const px = x / r.width - .5, py = y / r.height - .5;
-        el.style.transform = `perspective(900px) rotateY(${px * forca}deg) rotateX(${-py * forca}deg) translateY(-4px)`;
+        el.style.transform = `perspective(900px) rotateY(${px * forca}deg) rotateX(${-py * forca}deg) translateY(-2px)`;
       }
       // capa do projeto: o desenho anda mais que o resto (profundidade)
       const g = el.querySelector(".capa .grande");
-      if (g) g.style.transform = `translate(${(x / r.width - .5) * 26}px, ${(y / r.height - .5) * 20}px) rotate(${(x / r.width - .5) * 6}deg)`;
+      if (g) g.style.transform = `translate(${(x / r.width - .5) * 12}px, ${(y / r.height - .5) * 9}px)`;
     });
     el.addEventListener("pointerleave", () => {
       el.classList.remove("sobre");
@@ -652,8 +694,8 @@ if (temMouse && !reduzir) {
     });
   });
   // botões, chaves e etiquetas "magnéticos"
-  document.querySelectorAll(".botao, .chave, .idioma, .tag").forEach((el) => {
-    const f = el.classList.contains("tag") ? .3 : .18;
+  document.querySelectorAll(".botao").forEach((el) => {
+    const f = .07;
     el.addEventListener("pointermove", (e) => {
       const r = el.getBoundingClientRect();
       el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * f}px, ${(e.clientY - r.top - r.height / 2) * f * 1.3}px)`;
@@ -661,6 +703,16 @@ if (temMouse && !reduzir) {
     el.addEventListener("pointerleave", () => { el.style.transform = ""; });
   });
 }
+
+/* ========== VÍDEOS: tocam só quando aparecem na tela ========== */
+(function () {
+  const obs = new IntersectionObserver((ents) => ents.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) { if (v.preload === "none") v.preload = "auto"; if (!reduzir) v.play().catch(() => {}); }
+    else v.pause();
+  }), { threshold: .25 });
+  document.querySelectorAll(".capa video").forEach((v) => obs.observe(v));
+})();
 
 /* ========== TRAJETÓRIA: linha que "acende" ao aparecer ========== */
 (function () {
