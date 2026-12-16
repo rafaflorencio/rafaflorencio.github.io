@@ -194,9 +194,16 @@ h2 { font-size: clamp(40px, 6.4vw, 92px); }
   text-transform: uppercase; color: var(--acento); white-space: nowrap; padding: 6px 10px; border-radius: 999px; line-height: 1.2;
 }
 .conta .anotacao::before { content: ""; position: absolute; width: 1px; height: 46px; background: var(--acento); opacity: .5; }
-.conta .a1 { left: 4%; top: -14%; } .conta .a1::before { left: 70%; top: 100%; }
-.conta .a2 { right: 6%; top: -6%; } .conta .a2::before { left: 20%; top: 100%; }
-.conta .a3 { right: 14%; bottom: -26%; } .conta .a3::before { left: 50%; bottom: 100%; }
+/* cada pergunta fica presa ao número a que se refere */
+.conta .g { position: relative; display: inline-block; white-space: pre; }
+.conta .nota {
+  position: absolute; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: clamp(11px, 1vw, 13px); letter-spacing: .02em;
+  font-weight: 400; text-transform: uppercase; color: var(--acento); white-space: nowrap; padding: 6px 10px; border-radius: 999px; line-height: 1.2;
+}
+.conta .nota::before { content: ""; position: absolute; left: 50%; width: 1px; height: 30px; background: var(--acento); opacity: .5; }
+.conta .nota.cima { bottom: calc(100% + 18px); } .conta .nota.cima::before { top: 100%; }
+.conta .nota.baixo { top: calc(100% + 18px); } .conta .nota.baixo::before { bottom: 100%; }
+.conta .anotacoes { display: none; }
 .etapas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .etapa { padding: 30px; border-radius: 24px; }
 .etapa .n { font-family: var(--mono); font-size: 12px; color: var(--acento); }
@@ -206,6 +213,7 @@ h2 { font-size: clamp(40px, 6.4vw, 92px); }
 .etapa li { padding: 8px 0; border-top: 1px solid var(--linha); font-size: 15px; }
 @media (max-width: 900px) {
   .etapas { grid-template-columns: 1fr; }
+  .conta .nota { display: none; }
   .conta .anotacao { position: static; display: inline-block; margin: 4px; }
   .conta .anotacao::before { display: none; }
   .conta .anotacoes { display: flex; flex-wrap: wrap; justify-content: center; margin-top: 16px; }
@@ -408,7 +416,7 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
     <div class="largura">
       <div class="secao-topo mono"><span>01</span><span data-t="penso.rotulo">Como eu penso</span></div>
       <div class="conta surge" aria-label="2 + 2 = 4">
-        <span>2 + 2 = 4</span>
+        <span class="linha-conta"><span class="g">2<span class="nota cima vidro" aria-hidden="true" data-t="penso.q2">De onde vem o 2?</span></span><span class="g"> + <span class="nota baixo vidro" aria-hidden="true" data-t="penso.q1">Por que essa conta?</span></span><span class="g">2</span><span class="g"> = </span><span class="g">4<span class="nota cima vidro" aria-hidden="true" data-t="penso.q3">E depois do 4?</span></span></span>
         <div class="anotacoes">
           <span class="anotacao a1 vidro" data-t="penso.q1">Por que essa conta?</span>
           <span class="anotacao a2 vidro" data-t="penso.q2">De onde vem o 2?</span>
@@ -563,7 +571,6 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
 
 <footer>
   <div class="largura">
-    <span data-t="rodape.ia">Construído com IA (Claude) sob minha direção: conceito, conteúdo, decisões e testes são meus.</span>
     <span>© 2026 Rafael Florencio</span>
   </div>
 </footer>
@@ -616,8 +623,7 @@ const EN = {
   "traj.m4.t": "Data to decide", "traj.m4.p": "Collections and delinquency dashboards, business rules in BI, quality controls.",
   "traj.m5.q": "NOW", "traj.m5.t": "Products with AI", "traj.m5.p": "Apps and sites built with AI under my direction: I define, decide, test and validate.",
   "cont.rotulo": "Contact", "cont.titulo": "Got an “it’s always been this way”?",
-  "cont.linkedin": "LinkedIn ↗", "cont.email": "Email ↗",
-  "rodape.ia": "Built with AI (Claude) under my direction: concept, content, decisions and testing are mine."
+  "cont.linkedin": "LinkedIn ↗", "cont.email": "Email ↗"
 };
 const PT = {};
 document.querySelectorAll("[data-t]").forEach((el) => { PT[el.dataset.t] = el.textContent; });

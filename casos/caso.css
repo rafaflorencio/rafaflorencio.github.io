@@ -98,3 +98,6 @@ p { margin: 0 0 14px; }
 .controles li { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
 .controles li:last-child { border-bottom: 0; }
 .controles .ok { color: #2fe0c4; white-space: nowrap; } .controles .at { color: #ffc25c; white-space: nowrap; }
+/* tabela antes/depois: destaque no depois */
+.tabela.ad td:nth-child(2) { font-weight: 400; color: var(--suave); }
+.tabela.ad td:nth-child(3) { font-weight: 700; color: var(--texto); font-size: 15px; }
