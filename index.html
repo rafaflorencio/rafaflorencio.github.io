@@ -179,6 +179,7 @@ h2 { font-size: clamp(40px, 6.4vw, 92px); }
 .abertura h1 { font-size: clamp(80px, 15vw, 230px); font-weight: 800; letter-spacing: -.06em; line-height: .9; margin: 10px 0 26px; }
 .abertura h1 .linha { display: block; overflow: hidden; padding-bottom: .06em; }
 .abertura h1 .linha span { display: inline-block; }
+.abertura h1 .l-ola { font-size: .34em; letter-spacing: -.04em; word-spacing: .08em; line-height: 1; padding-bottom: .1em; }
 .abertura h1 em { font-style: normal; color: var(--acento); }
 .abertura .lead { font-size: clamp(18px, 1.7vw, 23px); max-width: 540px; margin: 0 0 26px; }
 .abertura .tags { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -468,9 +469,8 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
   <section class="abertura" id="inicio">
     <div class="largura hero">
       <div class="hero-texto">
-        <span class="mono ola" data-t="hero.ola">Oi, eu sou o</span>
-        <h1><span class="linha"><span>Rafa<em>.</em></span></span></h1>
-        <p class="lead surge" data-t="hero.quem">Trabalho com dados no Financeiro e venho do design. Gosto de pegar o trabalho manual de todo dia e transformar em algo que roda sozinho.</p>
+        <h1><span class="linha l-ola"><span data-t="hero.ola">oi, eu sou o</span></span><span class="linha"><span>rafa<em>.</em></span></span></h1>
+        <p class="lead surge" data-t="hero.quem">Trabalho com dados no Financeiro e venho do design. Sou meio viciado em pegar o trabalho manual de todo dia e fazer ele rodar sozinho.</p>
         <div class="tags surge">
           <span class="tag" data-t="tag.1">Resolução de problemas</span>
           <span class="tag">BI</span>
@@ -705,8 +705,8 @@ $("#chaveTema").addEventListener("click", () => {
 const EN = {
   "topo.meio": "Design · Data · Automation",
   "menu.inicio": "Home", "menu.penso": "How I think", "menu.projetos": "Projects", "menu.contato": "Contact",
-  "hero.l1": "The math is", "hero.l2": "the easy part.", "hero.ola": "Hi, I’m", "hero.foto": "photo coming soon", "hero.f2": "Design since 2015",
-  "hero.quem": "I work with data in Finance and I come from design. I like taking everyday manual work and turning it into something that runs by itself.",
+  "hero.l1": "The math is", "hero.l2": "the easy part.", "hero.ola": "hi, i’m", "hero.foto": "photo coming soon", "hero.f2": "Design since 2015",
+  "hero.quem": "I work with data in Finance and come from design. I’m a bit obsessed with taking everyday manual work and making it run on its own.",
   "sobre.rotulo": "About me", "sobre.dica": "Hover and click the cards", "sobre.w1": "In a few words",
   "sobre.texto": "I started in design, making video, imaging and animation. I spent about 7 years in finance and administration, where I learned that a wrong number is expensive. Today I bring both together: I build BI dashboards, automate manual work and make apps with AI.",
   "sobre.w4": "Journey", "sobre.fin": "Finance", "sobre.aut": "Python", "sobre.ia": "AI", "sobre.w4b": "See the full journey ↗",
