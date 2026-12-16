@@ -147,7 +147,7 @@ body::before {
 [data-tema="escuro"] .interativo::before { background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.07), rgba(255,255,255,0) 60%); }
 .interativo::after {    /* borda que acende perto do mouse */
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 3; opacity: 0; transition: opacity .35s;
-  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(47,107,255,.55), rgba(0,179,155,.3) 40%, transparent 65%);
+  background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(27,106,67,.55), rgba(200,240,74,.35) 40%, transparent 65%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
@@ -157,7 +157,7 @@ body::before {
 .so-luz.sobre { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
 .so-luz::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s;
-  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(47,107,255,.09), rgba(47,107,255,0) 65%);
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(27,106,67,.09), rgba(27,106,67,0) 65%);
 }
 .so-luz.sobre::before { opacity: 1; }
 .so-luz > * { position: relative; }
@@ -420,6 +420,23 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
   *, *::before, *::after { transition: none !important; animation: none !important; }
   #fundoPontos, .brilho-fundo { display: none; }
 }
+/* =========================================================
+   PALETA: verde planilha (sobrepõe as cores-base acima)
+   ========================================================= */
+:root{--fundo:#eeeee6;--fundo-2:#e1e3d7;--texto:#10231b;--suave:#4c5a52;--linha:rgba(16,35,27,.13);--acento:#1b6a43;--acento-2:#1b6a43;--deco-2:#c8f04a;--vidro:rgba(250,251,244,.6)}
+[data-tema="escuro"]{--fundo:#0d1411;--fundo-2:#14201a;--texto:#e8efe9;--suave:#93a39a;--linha:rgba(232,239,233,.12);--acento:#c8f04a;--acento-2:#c8f04a;--deco-2:#c8f04a;--vidro:rgba(22,34,28,.6)}
+.brilho-fundo{display:none}
+.c-fundo .mancha{background:var(--deco-2);filter:none;inset:16%;animation:none;border-radius:50%}
+[data-tema="escuro"] .c-fundo .mancha{background:#1b6a43}
+.foto-provisoria{background:var(--fundo-2)}
+.c1 .capa{background:#dfe8c8}.c2 .capa{background:#e2e6da}.c3 .capa{background:#10231b}.c4 .capa{background:#d3e6d6}
+[data-tema="escuro"] .c1 .capa{background:#22301a}[data-tema="escuro"] .c2 .capa{background:#18241d}[data-tema="escuro"] .c3 .capa{background:#050a08}[data-tema="escuro"] .c4 .capa{background:#163024}
+.topo .nome i{background:var(--deco-2);box-shadow:0 0 0 4px rgba(27,106,67,.25)}
+.linha-tempo::before{background:var(--acento)}
+.interativo::after{background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),var(--acento),transparent 65%)!important}
+.abertura h1 em{color:#1b6a43}
+[data-tema="escuro"] .abertura h1 em{color:var(--deco-2)}
+
 </style>
 </head>
 <body>
