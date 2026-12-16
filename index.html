@@ -210,7 +210,7 @@ h2 { font-size: clamp(40px, 6.4vw, 92px); }
 .widget:active { transform: scale(.97) !important; }
 .w-rot { color: var(--suave); display: inline-flex; align-items: center; gap: 8px; }
 .w-sobre { grid-column: span 2; grid-row: span 2; justify-content: space-between; }
-.w-grande { font-size: clamp(20px, 2.1vw, 28px); line-height: 1.3; letter-spacing: -.02em; margin: 0; font-weight: 500; }
+.w-grande { font-size: clamp(18px, 1.75vw, 24px); line-height: 1.35; letter-spacing: -.02em; margin: 0; font-weight: 500; }
 .w-relogio { font-size: clamp(46px, 5vw, 70px); font-weight: 800; letter-spacing: -.05em; line-height: 1; margin-top: auto; font-variant-numeric: tabular-nums; }
 .w-sub { color: var(--suave); font-size: 14px; }
 .w-medio { font-size: 24px; line-height: 1.15; letter-spacing: -.03em; margin-top: auto; }
@@ -501,7 +501,7 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
       <div class="widgets">
         <article class="widget w-sobre vidro surge">
           <span class="w-rot mono" data-t="sobre.w1">Em poucas palavras</span>
-          <p class="w-grande" data-t="sobre.texto">Comecei no design, fazendo vídeo, imagem e animação. Passei uns 7 anos no financeiro e no administrativo, onde aprendi que número errado custa caro. Hoje junto as duas coisas: crio painéis de BI, automatizo o que é manual e construo apps com IA.</p>
+          <p class="w-grande" data-t="sobre.texto">Sempre fui bom em processo manual com padrão. Cadastro de correspondência, emissão de boleto… eu pegava o embalo e, quando via, tinha feito um monte. Mas tudo cansa. Comecei a automatizar o que eu fazia, depois o que meus colegas faziam, e daí fui parar no BI. Hoje trabalho com dados no Financeiro, olhando área por área o que dá para automatizar.</p>
         </article>
         <article class="widget w-ferr vidro surge">
           <span class="w-rot mono" data-t="sobre.w5">Ferramentas que uso</span>
@@ -514,7 +514,7 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
             <li><b data-t="traj.m2.q">~7 ANOS</b><span data-t="sobre.fin">Financeiro</span></li>
             <li><b data-t="traj.m3.q">AUTOMAÇÃO</b><span data-t="sobre.aut">Python</span></li>
             <li><b>BI</b><span>Power BI</span></li>
-            <li><b data-t="traj.m5.q">AGORA</b><span data-t="sobre.ia">IA</span></li>
+            <li><b data-t="traj.m5.q">AGORA</b><span data-t="sobre.ia">Dados</span></li>
           </ol>
           <span class="w-mais" data-t="sobre.w4b">Ver a trajetória completa ↗</span>
         </button>
@@ -531,10 +531,10 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
       <div class="folha-topo"><h2 id="tituloTraj" data-t="traj.titulo">Do design aos dados</h2><button type="button" class="fechar" id="fecharTraj" aria-label="Fechar">✕</button></div>
       <div class="grade-traj">
         <div class="marco"><span class="quando">2015</span><h3 data-t="traj.m1.t">Design</h3><p data-t="traj.m1.p">Vídeo, imagem e animação. A forma muda como as pessoas entendem a informação.</p><div class="chips"><span data-t="traj.m1.c1">Vídeo</span><span data-t="traj.m1.c2">Animação</span></div></div>
-        <div class="marco"><span class="quando" data-t="traj.m2.q">~7 ANOS</span><h3 data-t="traj.m2.t">Financeiro e administrativo</h3><p data-t="traj.m2.p">Contas a pagar, relatórios e fluxo de caixa. Um número errado custa caro.</p><div class="chips"><span>SAP</span><span>Excel</span></div></div>
-        <div class="marco"><span class="quando" data-t="traj.m3.q">AUTOMAÇÃO</span><h3 data-t="traj.m3.t">Tirar o manual do caminho</h3><p data-t="traj.m3.p">Validação de lançamentos, boleto e PIX automáticos nos títulos, leitor de boletos.</p><div class="chips"><span>Python</span><span>Power Automate</span></div></div>
-        <div class="marco"><span class="quando">BI</span><h3 data-t="traj.m4.t">Dados para decidir</h3><p data-t="traj.m4.p">Painéis de cobrança e inadimplência, regras de negócio no BI, controles de qualidade.</p><div class="chips"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Databricks</span></div></div>
-        <div class="marco"><span class="quando" data-t="traj.m5.q">AGORA</span><h3 data-t="traj.m5.t">Produto com IA</h3><p data-t="traj.m5.p">Apps e sites construídos com IA sob minha direção: eu defino, decido, testo e valido.</p><div class="chips"><span>Claude</span><span>GitHub</span></div></div>
+        <div class="marco"><span class="quando" data-t="traj.m2.q">~7 ANOS</span><h3 data-t="traj.m2.t">Financeiro e administrativo</h3><p data-t="traj.m2.p">Cadastro de correspondência, emissão de boleto, contas a pagar. Muito processo manual, sempre com padrão, e eu gostava do embalo.</p><div class="chips"><span>SAP</span><span>Excel</span></div></div>
+        <div class="marco"><span class="quando" data-t="traj.m3.q">AUTOMAÇÃO</span><h3 data-t="traj.m3.t">Tirar o manual do caminho</h3><p data-t="traj.m3.p">Uma hora cansou. Automatizei o que eu fazia, depois o que meus colegas faziam: validação de lançamentos, boleto e PIX automáticos, leitor de boletos.</p><div class="chips"><span>Python</span><span>Power Automate</span></div></div>
+        <div class="marco"><span class="quando">BI</span><h3 data-t="traj.m4.t">Dados para decidir</h3><p data-t="traj.m4.p">Comecei pelo contas a pagar: extraí as bases e montei os painéis. Como eu conhecia a área, sabia quais títulos entram na conta e quais números importam. Hoje o BI cobre o Financeiro como um todo.</p><div class="chips"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Databricks</span></div></div>
+        <div class="marco"><span class="quando" data-t="traj.m5.q">AGORA</span><h3 data-t="traj.m5.t">Dados no Financeiro</h3><p data-t="traj.m5.p">Pego cada área do Financeiro aos poucos e vejo o que dá para automatizar, o que vai para o BI e o que dá para melhorar no processo. Quando precisa de mais que um painel, construo apps com IA.</p><div class="chips"><span>Claude</span><span>GitHub</span></div></div>
       
     </div>
   </dialog>
@@ -708,8 +708,8 @@ const EN = {
   "hero.l1": "The math is", "hero.l2": "the easy part.", "hero.ola": "hi, i’m", "hero.foto": "photo coming soon", "hero.f2": "Design since 2015",
   "hero.quem": "I work with data in Finance and come from design. I’m a bit obsessed with taking everyday manual work and making it run on its own.",
   "sobre.rotulo": "About me", "sobre.dica": "Hover and click the cards", "sobre.w1": "In a few words",
-  "sobre.texto": "I started in design, making video, imaging and animation. I spent about 7 years in finance and administration, where I learned that a wrong number is expensive. Today I bring both together: I build BI dashboards, automate manual work and make apps with AI.",
-  "sobre.w4": "Journey", "sobre.fin": "Finance", "sobre.aut": "Python", "sobre.ia": "AI", "sobre.w4b": "See the full journey ↗",
+  "sobre.texto": "I’ve always been good at manual work that follows a pattern. Registering mail, issuing bank slips… I’d get into the groove and, before I knew it, I’d done a pile of them. But everything gets old. I started automating my own work, then my coworkers’, and that led me to BI. Today I work with data in Finance, going area by area to see what can be automated.",
+  "sobre.w4": "Journey", "sobre.fin": "Finance", "sobre.aut": "Python", "sobre.ia": "Data", "sobre.w4b": "See the full journey ↗",
   "sobre.w5": "Tools I use", "sobre.w6": "Design · my intros",
   "hero.lead": "The hard part is figuring out which math to do, and what to do with the result. I look at “it’s always been this way” and ask: how can we make it better? Can we automate it?",
   "tag.1": "Problem solving", "tag.2": "Automation", "tag.3": "AI-built products",
@@ -736,10 +736,10 @@ const EN = {
   "comum.antes": "Before", "comum.depois": "After", "comum.ler": "Read case study",
   "traj.rotulo": "Journey", "traj.titulo": "From design to data",
   "traj.m1.t": "Design", "traj.m1.p": "Video, imaging and animation. Form changes how people understand information.", "traj.m1.c1": "Video", "traj.m1.c2": "Animation",
-  "traj.m2.q": "~7 YEARS", "traj.m2.t": "Finance & administration", "traj.m2.p": "Accounts payable, reports and cash flow. A wrong number is expensive.",
-  "traj.m3.q": "AUTOMATION", "traj.m3.t": "Getting manual work out of the way", "traj.m3.p": "Entry validation, automatic bank slip and PIX on payables, a bank slip reader.",
-  "traj.m4.t": "Data to decide", "traj.m4.p": "Collections and delinquency dashboards, business rules in BI, quality controls.",
-  "traj.m5.q": "NOW", "traj.m5.t": "Products with AI", "traj.m5.p": "Apps and sites built with AI under my direction: I define, decide, test and validate.",
+  "traj.m2.q": "~7 YEARS", "traj.m2.t": "Finance & administration", "traj.m2.p": "Registering mail, issuing bank slips, accounts payable. Lots of manual work, always with a pattern, and I liked the groove.",
+  "traj.m3.q": "AUTOMATION", "traj.m3.t": "Getting manual work out of the way", "traj.m3.p": "At some point it got old. I automated my own work, then my coworkers’: entry validation, automatic bank slips and PIX, a bank slip reader.",
+  "traj.m4.t": "Data to decide", "traj.m4.p": "I started with accounts payable: I pulled the data and built the dashboards. Since I knew the area, I knew which items belong in the calculation and which numbers matter. Today my BI work covers Finance as a whole.",
+  "traj.m5.q": "NOW", "traj.m5.t": "Data in Finance", "traj.m5.p": "I take each area of Finance one at a time and see what can be automated, what goes into BI and what can be improved in the process. When it takes more than a dashboard, I build apps with AI.",
   "cont.rotulo": "Contact", "cont.titulo": "Got an “it’s always been this way”?",
   "cont.linkedin": "LinkedIn ↗", "cont.email": "Email ↗"
 };
