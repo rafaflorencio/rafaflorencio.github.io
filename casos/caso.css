@@ -1,9 +1,9 @@
 /* estudos de caso: mesmo visual do portfólio, página de leitura */
 :root {
-  --fundo: #f4f2ee; --fundo-2: #ebe8e2; --texto: #141414; --suave: #6d6a64; --linha: rgba(20,20,20,.12);
+  --fundo: #f4f2ee; --fundo-2: #ebe8e2; --texto: #141414; --suave: #64615b; --linha: rgba(20,20,20,.12);
   --vidro: rgba(255,255,255,.55); --vidro-borda: rgba(255,255,255,.9);
   --sombra: 0 18px 50px rgba(30,25,15,.10), 0 2px 6px rgba(30,25,15,.06);
-  --acento: #2f6bff; --acento-2: #00b39b; --alerta: #e0663f;
+  --acento: #2458db; --acento-2: #00715f; --alerta: #a8421d;
   --titulo: "Inter Tight", "Helvetica Neue", Arial, sans-serif; --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
 }
 [data-tema="escuro"] {
@@ -73,7 +73,8 @@ p { margin: 0 0 14px; }
 .ia { border-radius: 20px; padding: 22px 24px; border-left: 3px solid var(--acento-2); background: var(--fundo-2); }
 .ia b.mono { color: var(--acento-2); display: block; margin-bottom: 8px; }
 .ia p:last-child { margin: 0; }
-.tabela { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tabela { width: 100%; border-collapse: collapse; font-size: 15px; table-layout: fixed; }
+.tabela th, .tabela td { overflow-wrap: anywhere; hyphens: auto; }
 .tabela th { text-align: left; font-family: var(--mono); font-weight: 500; font-size: 11px; text-transform: uppercase; color: var(--suave); padding: 0 12px 10px 0; }
 .tabela td { padding: 14px 12px 14px 0; border-top: 1px solid var(--linha); vertical-align: top; }
 .tabela td:nth-child(2) { font-weight: 700; white-space: nowrap; }

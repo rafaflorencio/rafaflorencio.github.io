@@ -24,13 +24,14 @@
   --fundo: #f4f2ee;
   --fundo-2: #ebe8e2;
   --texto: #141414;
-  --suave: #6d6a64;
+  --suave: #64615b;
   --linha: rgba(20,20,20,.12);
   --vidro: rgba(255,255,255,.55);
   --vidro-borda: rgba(255,255,255,.9);
   --sombra: 0 18px 50px rgba(30,25,15,.10), 0 2px 6px rgba(30,25,15,.06);
-  --acento: #2f6bff;
-  --acento-2: #00b39b;
+  --acento: #2458db;
+  --acento-2: #00715f;
+  --deco-2: #00b39b;
   --titulo: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
 }
@@ -45,6 +46,7 @@
   --sombra: 0 18px 50px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.3);
   --acento: #6f97ff;
   --acento-2: #2fe0c4;
+  --deco-2: #2fe0c4;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; overflow-x: hidden; overflow-x: clip; }
@@ -186,7 +188,7 @@ h2 { font-size: clamp(40px, 6.4vw, 92px); }
 .retrato { position: relative; aspect-ratio: 1; width: min(100%, 560px); justify-self: center; }
 .camada { position: absolute; inset: 0; will-change: transform; }
 .c-fundo .mancha { position: absolute; inset: 12%; border-radius: 42% 58% 55% 45% / 48% 40% 60% 52%; filter: blur(2px);
-  background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--acento) 55%, transparent), transparent 62%), radial-gradient(circle at 72% 70%, color-mix(in srgb, var(--acento-2) 50%, transparent), transparent 60%);
+  background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--acento) 55%, transparent), transparent 62%), radial-gradient(circle at 72% 70%, color-mix(in srgb, var(--deco-2) 50%, transparent), transparent 60%);
   animation: respira 9s ease-in-out infinite alternate; }
 @keyframes respira { to { border-radius: 55% 45% 42% 58% / 40% 58% 42% 60%; transform: rotate(8deg) scale(1.04); } }
 .c-anel svg { width: 100%; height: 100%; color: var(--texto); }
@@ -218,7 +220,7 @@ h2 { font-size: clamp(40px, 6.4vw, 92px); }
 @keyframes pulso { 70% { box-shadow: 0 0 0 9px rgba(0,179,155,0); } 100% { box-shadow: 0 0 0 0 rgba(0,179,155,0); } }
 .w-traj { grid-column: span 2; font: inherit; color: inherit; border: 0; }
 .linha-tempo { list-style: none; margin: auto 0 0; padding: 18px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
-.linha-tempo::before { content: ""; position: absolute; top: 4px; left: 4px; right: 18%; height: 2px; background: linear-gradient(90deg, var(--acento), var(--acento-2)); border-radius: 2px; }
+.linha-tempo::before { content: ""; position: absolute; top: 4px; left: 4px; right: 18%; height: 2px; background: linear-gradient(90deg, var(--acento), var(--deco-2)); border-radius: 2px; }
 .linha-tempo li { position: relative; padding-top: 16px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
 .linha-tempo li::before { content: ""; position: absolute; top: -18px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--fundo); box-shadow: 0 0 0 2px var(--acento); }
 .linha-tempo b { font-family: var(--mono); font-weight: 500; font-size: 11px; color: var(--acento); }
@@ -308,7 +310,7 @@ h2 { font-size: clamp(40px, 6.4vw, 92px); }
 .carta .ad { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
 .carta .ad div { padding: 14px 16px; border-radius: 16px; border: 1px solid var(--linha); font-size: 14px; }
 .carta .ad b { display: block; font-family: var(--mono); font-weight: 500; font-size: 11px; text-transform: uppercase; margin-bottom: 6px; }
-.carta .ad .a b { color: #e0663f; } .carta .ad .d b { color: var(--acento-2); }
+.carta .ad .a b { color: #a8421d; } [data-tema="escuro"] .carta .ad .a b { color: #ff8a6a; } .carta .ad .d b { color: var(--acento-2); }
 .carta .ler { margin-top: 18px; font-weight: 600; text-decoration: none; display: inline-flex; gap: 8px; }
 .carta .ler span { transition: transform .3s; } .carta .ler:hover span { transform: translateX(6px); }
 .carta .ficticio { font-size: 12px; color: var(--suave); margin: 10px 0 0; }
@@ -615,7 +617,7 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
         </article>
         <article class="carta vidro c3"><span class="veu"></span>
           <div class="capa"><span class="numero">03</span>
-            <div class="janela grande"><div class="barra">lapso · painel com dados fictícios</div><video src="midia/lapso.mp4" poster="midia/lapso-capa.jpg" muted loop playsinline preload="none" aria-label="Vídeo: o Lapso marcando sozinho cada vez que o painel atualiza"></video></div>
+            <div class="janela grande"><div class="barra" data-t="lapso.barra">lapso · painel com dados fictícios</div><video src="midia/lapso.mp4" poster="midia/lapso-capa.jpg" muted loop playsinline preload="none" aria-label="Vídeo: o Lapso marcando sozinho cada vez que o painel atualiza"></video></div>
           </div>
           <div class="info">
             <span class="mono suave" data-t="proj.p3.tag">App Windows · Python · produto</span>
@@ -631,7 +633,7 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
         <article class="carta vidro c4"><span class="veu"></span>
           <div class="capa"><span class="numero">04</span>
             <div class="janela grande bi-janela" aria-label="Animação: uma planilha baixada do sistema vira um painel que se atualiza sozinho">
-              <div class="barra">painel financeiro · dados fictícios</div>
+              <div class="barra" data-t="bi.barra">painel financeiro · dados fictícios</div>
               <div class="bi-palco">
                 <div class="bi-planilha">
                   <div class="bi-arquivo">base_sistema_maio_FINAL(3).xlsx <b>Ctrl+V</b></div>
@@ -639,9 +641,9 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
                 </div>
                 <div class="bi-painel">
                   <div class="bi-kpis">
-                    <div><small>Recebido</small><strong>R$ 4,2 mi</strong></div>
-                    <div><small>Em atraso</small><strong class="ruim">6,8%</strong></div>
-                    <div><small>No prazo</small><strong class="bom">93%</strong></div>
+                    <div><small data-t="bi.k1">Recebido</small><strong>R$ 4,2 mi</strong></div>
+                    <div><small data-t="bi.k2">Em atraso</small><strong class="ruim">6,8%</strong></div>
+                    <div><small data-t="bi.k3">No prazo</small><strong class="bom">93%</strong></div>
                   </div>
                   <div class="bi-grafico">
                     <span style="--h:52%"></span><span style="--h:61%"></span><span style="--h:57%"></span><span style="--h:70%"></span><span style="--h:76%"></span><span style="--h:88%"></span>
@@ -732,7 +734,7 @@ const EN = {
   "proj.p3.a": "Staring at the screen to know how long it took", "proj.p3.d": "Automatic marks, even with the window covered",
   "proj.p4.tag": "BI · Power BI · data automation", "proj.p4.t": "From manual downloads to automatic dashboards",
   "proj.p4.p": "I’ve built several BI dashboards in Finance, all from the same idea: stop exporting data from the system and rebuilding spreadsheets by hand. The data arrives by itself, is cleaned once, and becomes ready-to-use visuals.",
-  "proj.p4.a": "Export the data, paste it into a spreadsheet and redo formulas and charts at every close", "proj.p4.d": "A dashboard that refreshes itself, so the time goes into understanding why the numbers moved", "proj.p4.aviso": "Illustrative visual with fictional data: the dashboards are real, the numbers aren’t.", "proj.p4.carimbo": "refreshed automatically at 6:00", "proj.p4.etq1": "Before · manual", "proj.p4.etq2": "After · automatic",
+  "proj.p4.a": "Export the data, paste it into a spreadsheet and redo formulas and charts at every close", "proj.p4.d": "A dashboard that refreshes itself, so the time goes into understanding why the numbers moved", "proj.p4.aviso": "Illustrative visual with fictional data: the dashboards are real, the numbers aren’t.", "lapso.barra": "lapso · dashboard with fictional data", "bi.barra": "finance dashboard · fictional data", "bi.k1": "Received", "bi.k2": "Overdue", "bi.k3": "On time", "proj.p4.carimbo": "refreshed automatically at 6:00", "proj.p4.etq1": "Before · manual", "proj.p4.etq2": "After · automatic",
   "comum.antes": "Before", "comum.depois": "After", "comum.ler": "Read case study",
   "traj.rotulo": "Journey", "traj.titulo": "From design to data",
   "traj.m1.t": "Design", "traj.m1.p": "Video, imaging and animation. Form changes how people understand information.", "traj.m1.c1": "Video", "traj.m1.c2": "Animation",
@@ -779,7 +781,10 @@ document.querySelectorAll("#idioma button").forEach((b) => b.addEventListener("c
 (function () {
   const links = [...document.querySelectorAll(".menu a")];
   const obs = new IntersectionObserver((ents) => ents.forEach((e) => {
-    if (e.isIntersecting) links.forEach((a) => a.classList.toggle("ativo", a.getAttribute("href") === "#" + e.target.id));
+    if (!e.isIntersecting) return;
+    links.forEach((a) => a.classList.toggle("ativo", a.getAttribute("href") === "#" + e.target.id));
+    const at = links.find((a) => a.classList.contains("ativo")), m = at && at.parentElement;
+    if (m && m.scrollWidth > m.clientWidth) m.scrollTo({ left: at.offsetLeft - (m.clientWidth - at.offsetWidth) / 2, behavior: "smooth" });
   }), { rootMargin: "-45% 0px -50% 0px" });
   document.querySelectorAll("main section[id]").forEach((s) => obs.observe(s));
 })();
@@ -895,7 +900,8 @@ if (temMouse && !reduzir) {
 (function () {
   const folha = $("#folhaTraj"), abrir = $("#abrirTraj"), fechar = $("#fecharTraj");
   if (!folha || !folha.showModal) return;
-  abrir.addEventListener("click", () => folha.showModal());
+  abrir.addEventListener("click", () => { folha.showModal(); document.documentElement.style.overflow = "hidden"; });
+  folha.addEventListener("close", () => { document.documentElement.style.overflow = ""; });
   fechar.addEventListener("click", () => folha.close());
   folha.addEventListener("click", (e) => { if (e.target === folha) folha.close(); });
 })();
@@ -960,7 +966,7 @@ addEventListener("DOMContentLoaded", () => {
   const cartas = gsap.utils.toArray(".carta");
   cartas.forEach((c, i) => { gsap.set(c, { zIndex: i + 1, yPercent: i === 0 ? 0 : 115, rotate: i === 0 ? 0 : (i % 2 ? 3 : -3) }); });
   const tl = gsap.timeline({
-    scrollTrigger: { trigger: "#baralho", start: "top 14%", end: () => "+=" + innerHeight * (cartas.length - 1) * .9,
+    scrollTrigger: { trigger: "#baralho", start: "top 14%", end: () => "+=" + innerHeight * ((cartas.length - 1) * .9 + .6),
                      pin: "#projetos", scrub: .7, anticipatePin: 1, invalidateOnRefresh: true }
   });
   cartas.forEach((c, i) => {
@@ -972,6 +978,7 @@ addEventListener("DOMContentLoaded", () => {
       tl.to(ant.querySelector(".veu"), { opacity: Math.min(.06 * (i - j), .2), duration: 1 }, i - 1);
     });
   });
+  tl.to({}, { duration: .7 }); // pausa: a última carta fica parada antes de a seção seguir
 });
 </script>
 </body>
