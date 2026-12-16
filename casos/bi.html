@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Do download manual ao painel automático · Rafael Florencio</title>
+<meta name="description" content="Tenho vários painéis de BI no Financeiro, e todos partem da mesma ideia: parar de baixar base do sistema e remontar planilha à mão. Aqui está o jeito como eu faço, com dados fictícios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    let t = null; try { t = localStorage.getItem("tema"); } catch (e) {}
+    if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+    document.documentElement.dataset.tema = t;
+  })();
+</script>
+<link rel="stylesheet" href="caso.css">
+</head>
+<body>
+<header class="topo">
+  <a class="voltar" href="../#projetos"><span>←</span><span data-t="t37">Voltar ao portfólio</span></a>
+  <div class="chaves">
+    <button class="chave vidro" id="chaveTema" type="button" aria-label="Alternar tema claro/escuro"><span class="bolinha"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1.5" x2="12" y2="3.5"/><line x1="12" y1="20.5" x2="12" y2="22.5"/><line x1="1.5" y1="12" x2="3.5" y2="12"/><line x1="20.5" y1="12" x2="22.5" y2="12"/><line x1="4.6" y1="4.6" x2="6" y2="6"/><line x1="18" y1="18" x2="19.4" y2="19.4"/><line x1="4.6" y1="19.4" x2="6" y2="18"/><line x1="18" y1="6" x2="19.4" y2="4.6"/></g></svg></span></button>
+    <div class="idioma vidro" id="idioma" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" aria-pressed="true" aria-label="Português"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#009c3b"/><path d="M20 6 36 20 20 34 4 20z" fill="#ffdf00"/><circle cx="20" cy="20" r="8.2" fill="#002776"/><path d="M12.2 18.4c5-1.3 10.6-.6 15.5 2.2" stroke="#fff" stroke-width="1.6" fill="none"/></svg></button>
+      <button type="button" data-lang="en" aria-pressed="false" aria-label="English"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#012169"/><path d="M0 0 40 40M40 0 0 40" stroke="#fff" stroke-width="8"/><path d="M0 0 40 40M40 0 0 40" stroke="#c8102e" stroke-width="3"/><path d="M20 0v40M0 20h40" stroke="#fff" stroke-width="12"/><path d="M20 0v40M0 20h40" stroke="#c8102e" stroke-width="7"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="cabeca surge">
+    <span class="mono rotulo">04 · <span data-t="t38">BI · Power BI · automação de dados</span></span>
+    <h1 data-t="t39">Do download manual ao painel automático</h1>
+    <p class="frase" data-t="t40">Tenho vários painéis de BI no Financeiro, e todos partem da mesma ideia: parar de baixar base do sistema e remontar planilha à mão. Aqui está o jeito como eu faço, com dados fictícios.</p>
+    <div class="ficha"><div><b><span data-t="t31">Área</span></b><span data-t="t32">Financeiro</span></div><div><b><span data-t="t33">Meu papel</span></b><span data-t="t34">Do levantamento à publicação</span></div><div><b><span data-t="t35">Ferramentas</span></b><span data-t="t36">Power BI, Power Query (M), DAX, Databricks, Excel, Obsidian</span></div></div>
+  </div>
+  <figure class="midia m-bi surge"><div class="controles" role="img" aria-label="Página de controles de um painel fictício">
+  <div class="barra">painel financeiro · página “o que o painel não sabe” · dados fictícios</div>
+  <ul>
+    <li><span>Base de hoje chegou completa</span><span class="ok">● ok</span></li>
+    <li><span>Total do painel = total do sistema</span><span class="ok">● ok · diferença R$ 0</span></li>
+    <li><span>Registros sem responsável</span><span class="at">● 3% do valor</span></li>
+    <li><span>Clientes fora do cadastro de outra área</span><span class="at">● 41 clientes</span></li>
+    <li><span>Última atualização</span><span class="ok">● hoje, 06:00</span></li>
+  </ul>
+</div><figcaption><span data-t="t41">Exemplo fictício da página de controles que eu coloco nos painéis.</span></figcaption></figure>
+  <section class="surge"><h2><span class="n">01</span><span data-t="t2">O problema</span></h2><p data-t="t1">Muito relatório de finanças nasce como planilha. Alguém baixa uma base do sistema, cola, arruma as fórmulas e refaz os gráficos, e repete tudo no fechamento seguinte. Dá trabalho, quebra fácil (um <code>#REF!</code>, um PROCV que pegou a linha errada) e, quando o número muda, ninguém sabe dizer por quê.</p></section><section class="surge"><h2><span class="n">02</span><span data-t="t9">Como eu faço</span></h2><ul class="lista"><li data-t="t3"><b>Ler direto da fonte.</b> O painel se conecta ao sistema ou ao banco de dados, sem arquivo exportado no meio.</li><li data-t="t4"><b>Tratar uma vez só.</b> Limpeza, tipos e cruzamento com cadastros mantidos por outras áreas ficam no Power Query, e não se repetem a cada mês.</li><li data-t="t5"><b>A regra de negócio escrita.</b> Cada cálculo vira uma medida em DAX, com a regra documentada em linguagem de gente.</li><li data-t="t6"><b>Visual pensado na pergunta:</b> onde está o problema, de quem é e o que mudou desde a última vez.</li><li data-t="t7"><b>Uma página que diz o que o painel não sabe.</b> Controles que acendem quando a base chega incompleta, quando o total não bate com o sistema ou quando um registro fica sem responsável.</li><li data-t="t8"><b>Conferir antes de publicar.</b> O total do painel é comparado com o do sistema, e cada mudança fica registrada no Obsidian.</li></ul></section><section class="surge"><h2><span class="n">03</span><span data-t="t25">Antes e depois</span></h2><table class="tabela"><thead><tr><th data-t="t10">Etapa</th><th data-t="t11">Antes</th><th data-t="t12">Depois</th></tr></thead><tbody><tr><td data-t="t13">Pegar os dados</td><td data-t="t14">Baixar a base e colar</td><td data-t="t15">Atualização automática</td></tr><tr><td data-t="t16">Tratar</td><td data-t="t17">Refazer fórmulas a cada mês</td><td data-t="t18">Feito uma vez, no Power Query</td></tr><tr><td data-t="t19">Confiar no número</td><td data-t="t20">“Acho que está certo”</td><td data-t="t21">Controles que avisam quando algo falta</td></tr><tr><td data-t="t22">Tempo da equipe</td><td data-t="t23">Montando planilha</td><td data-t="t24">Entendendo o porquê dos números</td></tr></tbody></table></section><section class="surge"><h2><span class="n">04</span><span data-t="t30">O que eu aprendi</span></h2><ul class="lista"><li data-t="t26"><b>O número certo não basta,</b> é preciso mostrar de onde ele veio. A página de controles é a que mais gera confiança.</li><li data-t="t27"><b>Cadastro de outra área é dado como qualquer outro:</b> precisa de conferência, e o painel deve mostrar o que ficou de fora.</li><li data-t="t28"><b>Documentar no dia da mudança.</b> Depois, ninguém lembra por que a regra é assim, nem eu.</li></ul><p class="aviso" data-t="t29">Os painéis são reais e de uso interno. Por isso, todos os nomes, valores e visuais desta página são fictícios.</p></section>
+  <nav class="proximo">
+    <a href="../#projetos"><span>←</span><span data-t="t42">Todos os projetos</span></a>
+    <a href="convite.html"><span style="display:block"><small data-t="t43">Próximo estudo</small><span data-t="t44">Convite com confirmação e lista de presentes</span></span><span>→</span></a>
+  </nav>
+</main>
+<script type="application/json" id="textosEN">{"t1": "A lot of finance reporting starts life as a spreadsheet. Someone exports data from the system, pastes it, fixes the formulas and redoes the charts, then repeats it all at the next close. It’s work, it breaks easily (a <code>#REF!<\/code>, a lookup that grabbed the wrong row) and when the number changes, nobody can say why.", "t2": "The problem", "t3": "<b>Read straight from the source.<\/b> The dashboard connects to the system or the database, with no exported file in between.", "t4": "<b>Clean it once.<\/b> Cleaning, types and joins with lookup tables kept by other teams live in Power Query, and don’t get redone every month.", "t5": "<b>The business rule, written down.<\/b> Each calculation becomes a DAX measure, with the rule documented in plain language.", "t6": "<b>Visuals built around the question:<\/b> where the problem is, whose it is and what changed since last time.", "t7": "<b>A page that says what the dashboard doesn’t know.<\/b> Controls that light up when the data arrives incomplete, when the total doesn’t match the system or when a record has no owner.", "t8": "<b>Check before publishing.<\/b> The dashboard total is compared with the system’s, and every change is logged in Obsidian.", "t9": "How I do it", "t10": "Step", "t11": "Before", "t12": "After", "t13": "Getting the data", "t14": "Export and paste", "t15": "Automatic refresh", "t16": "Cleaning", "t17": "Redo formulas every month", "t18": "Done once, in Power Query", "t19": "Trusting the number", "t20": "“I think it’s right”", "t21": "Controls that warn when something is missing", "t22": "Team time", "t23": "Building spreadsheets", "t24": "Understanding why the numbers moved", "t25": "Before and after", "t26": "<b>The right number isn’t enough;<\/b> you have to show where it came from. The controls page is the one that builds the most trust.", "t27": "<b>Another team’s lookup table is data like any other:<\/b> it needs checking, and the dashboard should show what was left out.", "t28": "<b>Document on the day of the change.<\/b> Later, nobody remembers why the rule is the way it is, not even me.", "t29": "The dashboards are real and for internal use. That’s why every name, value and visual on this page is fictional.", "t30": "What I learned", "t31": "Area", "t32": "Finance", "t33": "My role", "t34": "From requirements to release", "t35": "Tools", "t36": "Power BI, Power Query (M), DAX, Databricks, Excel, Obsidian", "_titulo": "From manual downloads to automatic dashboards · Rafael Florencio", "t37": "Back to portfolio", "t38": "BI · Power BI · data automation", "t39": "From manual downloads to automatic dashboards", "t40": "I’ve built several BI dashboards in Finance, all from the same idea: stop exporting data from the system and rebuilding spreadsheets by hand. Here’s how I do it, with fictional data.", "t41": "Fictional example of the controls page I put in my dashboards.", "t42": "All projects", "t43": "Next case study", "t44": "Invitation with RSVP and gift registry"}</script>
+<script src="caso.js"></script>
+</body>
+</html>
