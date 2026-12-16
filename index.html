@@ -172,17 +172,81 @@ h1, h2, h3 { margin: 0; letter-spacing: -.035em; line-height: .98; font-weight: 
 h2 { font-size: clamp(40px, 6.4vw, 92px); }
 .suave { color: var(--suave); }
 
-/* ---------- abertura ---------- */
-.abertura { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 120px; }
-.abertura h1 { font-size: clamp(54px, 11.5vw, 184px); font-weight: 800; letter-spacing: -.055em; }
-.abertura h1 .linha { display: block; overflow: hidden; padding-bottom: .04em; }
+/* ---------- abertura: quem sou eu ---------- */
+.abertura { padding-top: 110px; }
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(24px, 4vw, 60px); align-items: center; min-height: calc(100svh - 150px); margin-bottom: 70px; }
+.ola { color: var(--acento); font-size: 14px; }
+.abertura h1 { font-size: clamp(80px, 15vw, 230px); font-weight: 800; letter-spacing: -.06em; line-height: .9; margin: 10px 0 26px; }
+.abertura h1 .linha { display: block; overflow: hidden; padding-bottom: .06em; }
 .abertura h1 .linha span { display: inline-block; }
 .abertura h1 em { font-style: normal; color: var(--acento); }
-.abertura .baixo { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; margin-top: 40px; align-items: end; }
-.abertura .lead { font-size: clamp(18px, 1.7vw, 23px); max-width: 560px; margin: 0; }
-.abertura .tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.abertura .lead { font-size: clamp(18px, 1.7vw, 23px); max-width: 540px; margin: 0 0 26px; }
+.abertura .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.retrato { position: relative; aspect-ratio: 1; width: min(100%, 560px); justify-self: center; }
+.camada { position: absolute; inset: 0; will-change: transform; }
+.c-fundo .mancha { position: absolute; inset: 12%; border-radius: 42% 58% 55% 45% / 48% 40% 60% 52%; filter: blur(2px);
+  background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--acento) 55%, transparent), transparent 62%), radial-gradient(circle at 72% 70%, color-mix(in srgb, var(--acento-2) 50%, transparent), transparent 60%);
+  animation: respira 9s ease-in-out infinite alternate; }
+@keyframes respira { to { border-radius: 55% 45% 42% 58% / 40% 58% 42% 60%; transform: rotate(8deg) scale(1.04); } }
+.c-anel svg { width: 100%; height: 100%; color: var(--texto); }
+.c-pessoa { display: grid; place-items: center; }
+.c-pessoa img { width: 78%; height: auto; display: block; filter: drop-shadow(0 30px 40px rgba(0,0,0,.25)); }
+.foto-provisoria { width: 62%; aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; text-align: center; gap: 6px;
+  background: linear-gradient(160deg, var(--fundo-2), color-mix(in srgb, var(--fundo-2) 60%, var(--acento) 12%)); box-shadow: var(--sombra), inset 0 0 0 1px var(--linha); }
+.foto-provisoria span { font-size: clamp(60px, 8vw, 120px); font-weight: 800; letter-spacing: -.06em; line-height: 1; }
+.foto-provisoria small { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--suave); }
+.flutua { position: absolute; padding: 9px 15px; border-radius: 999px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.f1 { left: 2%; top: 22%; } .f2 { right: 0; top: 10%; } .f3 { right: 8%; bottom: 14%; }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; gap: 10px; }
+  .retrato { order: -1; width: min(86%, 380px); }
+}
+
+/* ---------- widgets no estilo iOS ---------- */
+.widgets { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(170px, auto); gap: 18px; }
+.widget { position: relative; border-radius: 30px; padding: 22px 24px; display: flex; flex-direction: column; gap: 10px; text-align: left; overflow: hidden;
+  transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .4s; }
+.widget:active { transform: scale(.97) !important; }
+.w-rot { color: var(--suave); display: inline-flex; align-items: center; gap: 8px; }
+.w-sobre { grid-column: span 2; grid-row: span 2; justify-content: space-between; }
+.w-grande { font-size: clamp(20px, 2.1vw, 28px); line-height: 1.3; letter-spacing: -.02em; margin: 0; font-weight: 500; }
+.w-relogio { font-size: clamp(46px, 5vw, 70px); font-weight: 800; letter-spacing: -.05em; line-height: 1; margin-top: auto; font-variant-numeric: tabular-nums; }
+.w-sub { color: var(--suave); font-size: 14px; }
+.w-medio { font-size: 24px; line-height: 1.15; letter-spacing: -.03em; margin-top: auto; }
+.pulso { width: 8px; height: 8px; border-radius: 50%; background: var(--acento-2); box-shadow: 0 0 0 0 rgba(0,179,155,.5); animation: pulso 2s infinite; }
+@keyframes pulso { 70% { box-shadow: 0 0 0 9px rgba(0,179,155,0); } 100% { box-shadow: 0 0 0 0 rgba(0,179,155,0); } }
+.w-traj { grid-column: span 2; font: inherit; color: inherit; border: 0; }
+.linha-tempo { list-style: none; margin: auto 0 0; padding: 18px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); position: relative; }
+.linha-tempo::before { content: ""; position: absolute; top: 4px; left: 4px; right: 18%; height: 2px; background: linear-gradient(90deg, var(--acento), var(--acento-2)); border-radius: 2px; }
+.linha-tempo li { position: relative; padding-top: 16px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.linha-tempo li::before { content: ""; position: absolute; top: -18px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--fundo); box-shadow: 0 0 0 2px var(--acento); }
+.linha-tempo b { font-family: var(--mono); font-weight: 500; font-size: 11px; color: var(--acento); }
+.w-mais { font-weight: 600; font-size: 14px; }
+.w-ferr { grid-column: span 2; }
+.w-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.w-chips span { font-family: var(--mono); font-size: 12px; padding: 5px 10px; border-radius: 8px; background: var(--fundo-2); }
+.w-intros { grid-column: span 2; }
+.w-intros .intros { margin-top: auto; gap: 10px; }
+.w-intros .intros a { border-radius: 14px; }
+@media (max-width: 980px) { .widgets { grid-template-columns: 1fr 1fr; } .w-sobre, .w-traj, .w-ferr, .w-intros { grid-column: span 2; } .w-sobre { grid-row: auto; } }
+@media (max-width: 520px) { .linha-tempo li { font-size: 12px; } .linha-tempo b { font-size: 9px; letter-spacing: -.02em; } .w-hora, .w-agora { min-height: 150px; } }
+
+/* ---------- folha (sheet) da trajetória ---------- */
+.folha { border: 0; padding: 0; background: transparent; color: var(--texto); width: min(1180px, 94vw); max-width: none; max-height: 88vh; margin: auto auto 0; overflow: visible; }
+.folha::backdrop { background: rgba(10,10,14,.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.folha-corpo { background: var(--fundo); border-radius: 30px 30px 0 0; padding: 22px clamp(18px, 3vw, 36px) 40px; max-height: 88vh; overflow: auto; box-shadow: 0 -20px 60px rgba(0,0,0,.25); }
+.folha-corpo::before { content: ""; display: block; width: 44px; height: 5px; border-radius: 3px; background: var(--linha); margin: 0 auto 16px; }
+.folha[open] .folha-corpo { animation: sobe .5s cubic-bezier(.2,.8,.2,1); }
+@keyframes sobe { from { transform: translateY(40%); opacity: .4; } }
+.folha-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+.folha-topo h2 { font-size: clamp(30px, 4vw, 54px); margin: 0; }
+.fechar { width: 40px; height: 40px; border-radius: 50%; background: var(--fundo-2); font-size: 16px; }
+.folha .marco::after { width: 100%; }
+
+/* ---------- como eu penso: título ---------- */
+.titulo-conta { font-size: clamp(40px, 6.6vw, 104px); text-align: center; margin: 0 0 clamp(40px, 7vw, 110px); }
 .tag { padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; border: 1px solid var(--linha); }
-@media (max-width: 760px) { .abertura .baixo { grid-template-columns: 1fr; } .abertura .tags { justify-content: flex-start; } }
+.titulo-conta em { font-style: normal; color: var(--acento); }
 
 /* ---------- como eu penso ---------- */
 .conta {
@@ -205,7 +269,9 @@ h2 { font-size: clamp(40px, 6.4vw, 92px); }
 .conta .nota.baixo { top: calc(100% + 18px); } .conta .nota.baixo::before { bottom: 100%; }
 .conta .anotacoes { display: none; }
 .etapas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.etapa { padding: 30px; border-radius: 24px; }
+.etapa { padding: 30px; border-radius: 24px; translate: 0 var(--sy, 0px); }
+.anim .etapa.surge, .anim .widget.surge { transform: none; --sy: 36px; }
+.widget { translate: 0 var(--sy, 0px); }
 .etapa .n { font-family: var(--mono); font-size: 12px; color: var(--acento); }
 .etapa h3 { font-size: 30px; margin: 14px 0 12px; }
 .etapa p { margin: 0 0 14px; color: var(--suave); }
@@ -386,20 +452,17 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
   <a href="#inicio" class="ativo" data-t="menu.inicio">Início</a>
   <a href="#penso" data-t="menu.penso">Como eu penso</a>
   <a href="#projetos" data-t="menu.projetos">Projetos</a>
-  <a href="#trajetoria" data-t="menu.trajetoria">Trajetória</a>
   <a href="#contato" data-t="menu.contato">Contato</a>
 </nav>
 
 <main>
-  <!-- ================= ABERTURA ================= -->
+  <!-- ================= ABERTURA: QUEM SOU EU ================= -->
   <section class="abertura" id="inicio">
-    <div class="largura">
-      <h1>
-        <span class="linha"><span data-t="hero.l1">A conta é</span></span>
-        <span class="linha"><span><em data-t="hero.l2">a parte fácil.</em></span></span>
-      </h1>
-      <div class="baixo">
-        <p class="lead surge" data-t="hero.lead">Difícil é descobrir qual conta fazer, e o que fazer com o resultado. Eu olho para o “sempre foi assim” e pergunto: como dá para melhorar? Dá para automatizar?</p>
+    <div class="largura hero">
+      <div class="hero-texto">
+        <span class="mono ola" data-t="hero.ola">Oi, eu sou o</span>
+        <h1><span class="linha"><span>Rafa<em>.</em></span></span></h1>
+        <p class="lead surge" data-t="hero.quem">Trabalho com dados no Financeiro e venho do design. Gosto de pegar o trabalho manual de todo dia e transformar em algo que roda sozinho.</p>
         <div class="tags surge">
           <span class="tag" data-t="tag.1">Resolução de problemas</span>
           <span class="tag">BI</span>
@@ -408,13 +471,80 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
           <span class="tag" data-t="tag.3">Produto com IA</span>
         </div>
       </div>
+      <div class="retrato" id="retrato" role="img" aria-label="Foto de Rafael Florencio">
+        <div class="camada c-fundo" data-prof="10"><span class="mancha"></span></div>
+        <div class="camada c-anel" data-prof="20">
+          <svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="168" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-dasharray="2 9" stroke-linecap="round" stroke-width="3"/><circle cx="200" cy="200" r="132" fill="none" stroke="currentColor" stroke-opacity=".12"/></svg>
+        </div>
+        <div class="camada c-pessoa" data-prof="30">
+          <!-- trocar pela foto recortada (fundo transparente) quando chegar -->
+          <div class="foto-provisoria"><span>RF</span><small data-t="hero.foto">foto em breve</small></div>
+        </div>
+        <div class="camada c-frente" data-prof="52">
+          <span class="flutua f1 vidro">Power BI</span>
+          <span class="flutua f2 vidro" data-t="hero.f2">Design desde 2015</span>
+          <span class="flutua f3 vidro">Python</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="largura">
+      <div class="secao-topo mono"><span data-t="sobre.rotulo">Sobre mim</span><span data-t="sobre.dica">Passe o mouse e clique nos cartões</span></div>
+      <div class="widgets">
+        <article class="widget w-sobre vidro surge">
+          <span class="w-rot mono" data-t="sobre.w1">Em poucas palavras</span>
+          <p class="w-grande" data-t="sobre.texto">Comecei no design, fazendo vídeo, imagem e animação. Passei uns 7 anos no financeiro e no administrativo, onde aprendi que número errado custa caro. Hoje junto as duas coisas: crio painéis de BI, automatizo o que é manual e construo apps com IA.</p>
+        </article>
+        <article class="widget w-hora vidro surge">
+          <span class="w-rot mono" data-t="sobre.w2">Horário de Brasília</span>
+          <strong class="w-relogio" id="relogioGrande">--:--</strong>
+          <span class="w-sub" data-t="sobre.w2s">Brasil · BRT</span>
+        </article>
+        <article class="widget w-agora vidro surge">
+          <span class="w-rot mono"><i class="pulso"></i><span data-t="sobre.w3">Agora</span></span>
+          <strong class="w-medio" data-t="sobre.w3t">Construindo produtos com IA</strong>
+        </article>
+        <button class="widget w-traj vidro surge" type="button" id="abrirTraj" aria-haspopup="dialog">
+          <span class="w-rot mono" data-t="sobre.w4">Trajetória</span>
+          <ol class="linha-tempo">
+            <li><b>2015</b><span data-t="traj.m1.t">Design</span></li>
+            <li><b data-t="traj.m2.q">~7 ANOS</b><span data-t="sobre.fin">Financeiro</span></li>
+            <li><b data-t="traj.m3.q">AUTOMAÇÃO</b><span data-t="sobre.aut">Python</span></li>
+            <li><b>BI</b><span>Power BI</span></li>
+            <li><b data-t="traj.m5.q">AGORA</b><span data-t="sobre.ia">IA</span></li>
+          </ol>
+          <span class="w-mais" data-t="sobre.w4b">Ver a trajetória completa ↗</span>
+        </button>
+        <article class="widget w-ferr vidro surge">
+          <span class="w-rot mono" data-t="sobre.w5">Ferramentas</span>
+          <div class="w-chips"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Databricks</span><span>Python</span><span>Power Automate</span><span>SAP</span><span>Excel</span><span>Claude</span><span>GitHub</span></div>
+        </article>
+        <article class="widget w-intros vidro surge">
+          <span class="w-rot mono" data-t="sobre.w6">Design · intros minhas</span>
+          <div class="intros"><a href="https://www.youtube.com/watch?v=FQLlCLatasE" target="_blank" rel="noopener" aria-label="Intro Snopey no YouTube"><img src="https://i.ytimg.com/vi/FQLlCLatasE/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></a><a href="https://www.youtube.com/watch?v=UIOZd_XlZtk" target="_blank" rel="noopener" aria-label="Intro Spark no YouTube"><img src="https://i.ytimg.com/vi/UIOZd_XlZtk/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></a></div>
+        </article>
+      </div>
     </div>
   </section>
+
+  <dialog class="folha" id="folhaTraj" aria-labelledby="tituloTraj">
+    <div class="folha-corpo">
+      <div class="folha-topo"><h2 id="tituloTraj" data-t="traj.titulo">Do design aos dados</h2><button type="button" class="fechar" id="fecharTraj" aria-label="Fechar">✕</button></div>
+      <div class="grade-traj">
+        <div class="marco"><span class="quando">2015</span><h3 data-t="traj.m1.t">Design</h3><p data-t="traj.m1.p">Vídeo, imagem e animação. A forma muda como as pessoas entendem a informação.</p><div class="chips"><span data-t="traj.m1.c1">Vídeo</span><span data-t="traj.m1.c2">Animação</span></div></div>
+        <div class="marco"><span class="quando" data-t="traj.m2.q">~7 ANOS</span><h3 data-t="traj.m2.t">Financeiro e administrativo</h3><p data-t="traj.m2.p">Contas a pagar, relatórios e fluxo de caixa. Um número errado custa caro.</p><div class="chips"><span>SAP</span><span>Excel</span></div></div>
+        <div class="marco"><span class="quando" data-t="traj.m3.q">AUTOMAÇÃO</span><h3 data-t="traj.m3.t">Tirar o manual do caminho</h3><p data-t="traj.m3.p">Validação de lançamentos, boleto e PIX automáticos nos títulos, leitor de boletos.</p><div class="chips"><span>Python</span><span>Power Automate</span></div></div>
+        <div class="marco"><span class="quando">BI</span><h3 data-t="traj.m4.t">Dados para decidir</h3><p data-t="traj.m4.p">Painéis de cobrança e inadimplência, regras de negócio no BI, controles de qualidade.</p><div class="chips"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Databricks</span></div></div>
+        <div class="marco"><span class="quando" data-t="traj.m5.q">AGORA</span><h3 data-t="traj.m5.t">Produto com IA</h3><p data-t="traj.m5.p">Apps e sites construídos com IA sob minha direção: eu defino, decido, testo e valido.</p><div class="chips"><span>Claude</span><span>GitHub</span></div></div>
+      
+    </div>
+  </dialog>
 
   <!-- ================= COMO EU PENSO ================= -->
   <section id="penso">
     <div class="largura">
       <div class="secao-topo mono"><span>01</span><span data-t="penso.rotulo">Como eu penso</span></div>
+      <h2 class="titulo-conta surge"><span data-t="hero.l1">A conta é</span> <em data-t="hero.l2">a parte fácil.</em></h2>
       <div class="conta surge" aria-label="2 + 2 = 4">
         <span class="linha-conta"><span class="g">2<span class="nota cima vidro" aria-hidden="true" data-t="penso.q2">De onde vem o 2?</span></span><span class="g"> + <span class="nota baixo vidro" aria-hidden="true" data-t="penso.q1">Por que essa conta?</span></span><span class="g">2</span><span class="g"> = </span><span class="g">4<span class="nota cima vidro" aria-hidden="true" data-t="penso.q3">E depois do 4?</span></span></span>
         <div class="anotacoes">
@@ -423,7 +553,7 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
           <span class="anotacao a3 vidro" data-t="penso.q3">E depois do 4?</span>
         </div>
       </div>
-      <p class="suave surge" style="text-align:center;max-width:620px;margin:0 auto 70px;font-size:19px" data-t="penso.lead">Qualquer calculadora faz a conta. O valor está no que vem antes e no que vem depois.</p>
+      <p class="suave surge" style="text-align:center;max-width:680px;margin:0 auto 70px;font-size:19px" data-t="hero.lead">Difícil é descobrir qual conta fazer, e o que fazer com o resultado. Eu olho para o “sempre foi assim” e pergunto: como dá para melhorar? Dá para automatizar?</p>
       <div class="etapas">
         <article class="etapa vidro surge">
           <span class="n" data-t="penso.e1.n">01 — ANTES</span>
@@ -541,25 +671,10 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
     </div>
   </section>
 
-  <!-- ================= TRAJETÓRIA ================= -->
-  <section id="trajetoria">
-    <div class="largura">
-      <div class="secao-topo mono"><span>03</span><span data-t="traj.rotulo">Trajetória</span></div>
-      <h2 class="surge" style="margin-bottom:50px" data-t="traj.titulo">Do design aos dados</h2>
-      <div class="grade-traj">
-        <div class="marco"><span class="quando">2015</span><h3 data-t="traj.m1.t">Design</h3><p data-t="traj.m1.p">Vídeo, imagem e animação. A forma muda como as pessoas entendem a informação.</p><div class="chips"><span data-t="traj.m1.c1">Vídeo</span><span data-t="traj.m1.c2">Animação</span></div><div class="intros"><a href="https://www.youtube.com/watch?v=FQLlCLatasE" target="_blank" rel="noopener" aria-label="Intro Snopey no YouTube"><img src="https://i.ytimg.com/vi/FQLlCLatasE/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></a><a href="https://www.youtube.com/watch?v=UIOZd_XlZtk" target="_blank" rel="noopener" aria-label="Intro Spark no YouTube"><img src="https://i.ytimg.com/vi/UIOZd_XlZtk/hqdefault.jpg" alt="" loading="lazy"><span>▶</span></a></div><small class="intros-leg" data-t="traj.m1.intros">Duas intros minhas no YouTube ↗</small></div>
-        <div class="marco"><span class="quando" data-t="traj.m2.q">~7 ANOS</span><h3 data-t="traj.m2.t">Financeiro e administrativo</h3><p data-t="traj.m2.p">Contas a pagar, relatórios e fluxo de caixa. Um número errado custa caro.</p><div class="chips"><span>SAP</span><span>Excel</span></div></div>
-        <div class="marco"><span class="quando" data-t="traj.m3.q">AUTOMAÇÃO</span><h3 data-t="traj.m3.t">Tirar o manual do caminho</h3><p data-t="traj.m3.p">Validação de lançamentos, boleto e PIX automáticos nos títulos, leitor de boletos.</p><div class="chips"><span>Python</span><span>Power Automate</span></div></div>
-        <div class="marco"><span class="quando">BI</span><h3 data-t="traj.m4.t">Dados para decidir</h3><p data-t="traj.m4.p">Painéis de cobrança e inadimplência, regras de negócio no BI, controles de qualidade.</p><div class="chips"><span>Power BI</span><span>DAX</span><span>Power Query</span><span>Databricks</span></div></div>
-        <div class="marco"><span class="quando" data-t="traj.m5.q">AGORA</span><h3 data-t="traj.m5.t">Produto com IA</h3><p data-t="traj.m5.p">Apps e sites construídos com IA sob minha direção: eu defino, decido, testo e valido.</p><div class="chips"><span>Claude</span><span>GitHub</span></div></div>
-      </div>
-    </div>
-  </section>
-
   <!-- ================= CONTATO ================= -->
   <section id="contato" class="contato">
     <div class="largura">
-      <div class="secao-topo mono"><span>04</span><span data-t="cont.rotulo">Contato</span></div>
+      <div class="secao-topo mono"><span>03</span><span data-t="cont.rotulo">Contato</span></div>
       <h2 class="surge" data-t="cont.titulo">Tem um “sempre foi assim” aí?</h2>
       <div class="links surge">
         <a class="botao cheio" href="https://www.linkedin.com/in/rafael-florencio-90a0811b7/" target="_blank" rel="noopener" data-t="cont.linkedin">LinkedIn ↗</a>
@@ -590,12 +705,17 @@ $("#chaveTema").addEventListener("click", () => {
 /* ========== IDIOMA (o português fica no HTML; o inglês aqui) ========== */
 const EN = {
   "topo.meio": "Design · Data · Automation",
-  "menu.inicio": "Home", "menu.penso": "How I think", "menu.projetos": "Projects", "menu.trajetoria": "Journey", "menu.contato": "Contact",
-  "hero.l1": "The math is", "hero.l2": "the easy part.",
+  "menu.inicio": "Home", "menu.penso": "How I think", "menu.projetos": "Projects", "menu.contato": "Contact",
+  "hero.l1": "The math is", "hero.l2": "the easy part.", "hero.ola": "Hi, I’m", "hero.foto": "photo coming soon", "hero.f2": "Design since 2015",
+  "hero.quem": "I work with data in Finance and I come from design. I like taking everyday manual work and turning it into something that runs by itself.",
+  "sobre.rotulo": "About me", "sobre.dica": "Hover and click the cards", "sobre.w1": "In a few words",
+  "sobre.texto": "I started in design, making video, imaging and animation. I spent about 7 years in finance and administration, where I learned that a wrong number is expensive. Today I bring both together: I build BI dashboards, automate manual work and make apps with AI.",
+  "sobre.w2": "Brasília time", "sobre.w2s": "Brazil · BRT", "sobre.w3": "Now", "sobre.w3t": "Building products with AI",
+  "sobre.w4": "Journey", "sobre.fin": "Finance", "sobre.aut": "Python", "sobre.ia": "AI", "sobre.w4b": "See the full journey ↗",
+  "sobre.w5": "Tools", "sobre.w6": "Design · my intros",
   "hero.lead": "The hard part is figuring out which math to do, and what to do with the result. I look at “it’s always been this way” and ask: how can we make it better? Can we automate it?",
   "tag.1": "Problem solving", "tag.2": "Automation", "tag.3": "AI-built products",
   "penso.rotulo": "How I think", "penso.q1": "Why this math?", "penso.q2": "Where does the 2 come from?", "penso.q3": "And after the 4?",
-  "penso.lead": "Any calculator can do the math. The value is in what comes before and after.",
   "penso.e1.n": "01 — BEFORE", "penso.e1.t": "Understand the problem", "penso.e1.p": "Find out what people really need, which isn’t always what they asked for.",
   "penso.e1.a": "Question “it’s always been this way”", "penso.e1.b": "Map where each number comes from", "penso.e1.c": "Define what “success” means",
   "penso.e2.n": "02 — DURING", "penso.e2.t": "Build fast", "penso.e2.p": "Dashboard, automation or app. I build with AI and I’m clear about what was mine and what was the AI’s.",
@@ -617,7 +737,7 @@ const EN = {
   "proj.p4.a": "Export the data, paste it into a spreadsheet and redo formulas and charts at every close", "proj.p4.d": "A dashboard that refreshes itself, so the time goes into understanding why the numbers moved", "proj.p4.aviso": "Illustrative visual with fictional data: the dashboards are real, the numbers aren’t.", "proj.p4.carimbo": "refreshed automatically at 6:00", "proj.p4.etq1": "Before · manual", "proj.p4.etq2": "After · automatic",
   "comum.antes": "Before", "comum.depois": "After", "comum.ler": "Read case study",
   "traj.rotulo": "Journey", "traj.titulo": "From design to data",
-  "traj.m1.t": "Design", "traj.m1.p": "Video, imaging and animation. Form changes how people understand information.", "traj.m1.c1": "Video", "traj.m1.c2": "Animation", "traj.m1.intros": "Two of my intros on YouTube ↗",
+  "traj.m1.t": "Design", "traj.m1.p": "Video, imaging and animation. Form changes how people understand information.", "traj.m1.c1": "Video", "traj.m1.c2": "Animation",
   "traj.m2.q": "~7 YEARS", "traj.m2.t": "Finance & administration", "traj.m2.p": "Accounts payable, reports and cash flow. A wrong number is expensive.",
   "traj.m3.q": "AUTOMATION", "traj.m3.t": "Getting manual work out of the way", "traj.m3.p": "Entry validation, automatic bank slip and PIX on payables, a bank slip reader.",
   "traj.m4.t": "Data to decide", "traj.m4.p": "Collections and delinquency dashboards, business rules in BI, quality controls.",
@@ -719,7 +839,7 @@ document.querySelectorAll("#idioma button").forEach((b) => b.addEventListener("c
 /* ========== RETÂNGULOS INTERATIVOS ========== */
 if (temMouse && !reduzir) {
   // etapas e colunas da trajetória: inclinam; cartas de projeto: só luz e borda (o GSAP já mexe nelas)
-  document.querySelectorAll(".etapa").forEach((el) => el.classList.add("interativo", "inclina"));
+  document.querySelectorAll(".etapa, .widget").forEach((el) => el.classList.add("interativo", "inclina"));
   document.querySelectorAll(".marco").forEach((el) => el.classList.add("so-luz", "inclina"));
   document.querySelectorAll(".carta").forEach((el) => el.classList.add("interativo"));
   document.querySelectorAll(".interativo, .so-luz").forEach((el) => {
@@ -753,6 +873,42 @@ if (temMouse && !reduzir) {
     el.addEventListener("pointerleave", () => { el.style.transform = ""; });
   });
 }
+
+/* ========== RELÓGIO GRANDE DO WIDGET ========== */
+(function () {
+  const el = $("#relogioGrande"); if (!el) return;
+  const fmt = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", hour: "2-digit", minute: "2-digit" });
+  const tic = () => { el.textContent = fmt.format(new Date()); };
+  tic(); setInterval(tic, 15000);
+})();
+
+/* ========== RETRATO EM CAMADAS: cada plano anda numa velocidade (profundidade) ========== */
+(function () {
+  const retrato = $("#retrato"); if (!retrato || reduzir) return;
+  const camadas = [...retrato.querySelectorAll(".camada")].map((el) => ({ el, prof: +el.dataset.prof }));
+  let alvoX = 0, alvoY = 0, x = 0, y = 0, rodando = false;
+  function passo() {
+    x += (alvoX - x) * .08; y += (alvoY - y) * .08;
+    camadas.forEach((c) => { c.el.style.transform = `translate3d(${x * c.prof}px, ${y * c.prof}px, 0)`; });
+    if (Math.abs(alvoX - x) > .001 || Math.abs(alvoY - y) > .001) requestAnimationFrame(passo); else rodando = false;
+  }
+  const mexe = (nx, ny) => { alvoX = nx; alvoY = ny; if (!rodando) { rodando = true; requestAnimationFrame(passo); } };
+  if (temMouse) {
+    addEventListener("pointermove", (e) => mexe(e.clientX / innerWidth - .5, e.clientY / innerHeight - .5), { passive: true });
+  } else {
+    // sem mouse: as camadas se separam conforme a rolagem
+    addEventListener("scroll", () => { const r = retrato.getBoundingClientRect(); mexe(0, Math.max(-.6, Math.min(.6, (r.top + r.height / 2) / innerHeight - .5))); }, { passive: true });
+  }
+})();
+
+/* ========== FOLHA DA TRAJETÓRIA ========== */
+(function () {
+  const folha = $("#folhaTraj"), abrir = $("#abrirTraj"), fechar = $("#fecharTraj");
+  if (!folha || !folha.showModal) return;
+  abrir.addEventListener("click", () => folha.showModal());
+  fechar.addEventListener("click", () => folha.close());
+  folha.addEventListener("click", (e) => { if (e.target === folha) folha.close(); });
+})();
 
 /* ========== VÍDEOS: tocam só quando aparecem na tela ========== */
 (function () {
@@ -799,7 +955,8 @@ addEventListener("DOMContentLoaded", () => {
   gsap.to(".abertura h1 .linha > span", { y: 0, duration: 1.1, ease: "expo.out", stagger: .12, delay: .1 });
 
   gsap.utils.toArray(".surge").forEach((el) => {
-    gsap.to(el, { opacity: 1, y: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
+    const vars = el.classList.contains("etapa") || el.classList.contains("widget") ? { "--sy": "0px" } : { y: 0 };
+    gsap.to(el, { opacity: 1, ...vars, duration: .9, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
   });
 
   // "2 + 2 = 4": as anotações aparecem e se afastam conforme a rolagem
