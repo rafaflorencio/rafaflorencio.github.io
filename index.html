@@ -403,6 +403,7 @@ h2 { font-size: clamp(40px, 6.4vw, 92px); }
 
 /* ---------- contato ---------- */
 .contato h2 { font-size: clamp(46px, 9vw, 150px); }
+.contato h2 .destaque { font-style: normal; color: var(--acento); }
 .contato .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
 .botao {
   display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px; border-radius: 999px; font-weight: 600; text-decoration: none;
@@ -693,7 +694,7 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
   <section id="contato" class="contato">
     <div class="largura">
       <div class="secao-topo mono"><span>03</span><span data-t="cont.rotulo">Contato</span></div>
-      <h2 class="surge" data-t="cont.titulo">bora automatizar?</h2>
+      <h2 class="surge"><span data-t="cont.t1">bora </span><em class="destaque" data-t="cont.t2">automatizar</em><span data-t="cont.t3">?</span></h2>
       <div class="links surge">
         <a class="botao cheio" href="https://www.linkedin.com/in/rafael-florencio-90a0811b7/" target="_blank" rel="noopener" data-t="cont.linkedin">LinkedIn ↗</a>
         <a class="botao vidro" href="mailto:rafaalexandreflorencio@gmail.com" data-t="cont.email">E-mail ↗</a>
@@ -759,7 +760,7 @@ const EN = {
   "traj.m3.q": "AUTOMATION", "traj.m3.t": "Getting manual work out of the way", "traj.m3.p": "At some point it got old. I automated my own work, then my coworkers’: entry validation, automatic bank slips and PIX, a bank slip reader.",
   "traj.m4.t": "Data to decide", "traj.m4.p": "I started with accounts payable: I pulled the data and built the dashboards. Since I knew the area, I knew which items belong in the calculation and which numbers matter. Today my BI work covers Finance as a whole.",
   "traj.m5.q": "NOW", "traj.m5.t": "Data in Finance", "traj.m5.p": "I take each area of Finance one at a time and see what can be automated, what goes into BI and what can be improved in the process. When it takes more than a dashboard, I build apps with AI.",
-  "cont.rotulo": "Contact", "cont.titulo": "shall we automate it?",
+  "cont.rotulo": "Contact", "cont.t1": "shall we ", "cont.t2": "automate", "cont.t3": " it?",
   "cont.linkedin": "LinkedIn ↗", "cont.email": "Email ↗"
 };
 const PT = {};
