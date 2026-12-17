@@ -439,7 +439,10 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
 .abertura h1 em{color:#1b6a43}
 [data-tema="escuro"] .abertura h1 em{color:var(--deco-2)}
 
+.c-frente{pointer-events:none}
+.camada.c-pessoa:has(.boneco-fala.on){z-index:5}
 </style>
+<link rel="stylesheet" href="boneco.css">
 </head>
 <body>
 
@@ -500,14 +503,14 @@ footer .largura { display: flex; justify-content: space-between; gap: 20px; flex
           <span class="tag" data-t="tag.3">Produto com IA</span>
         </div>
       </div>
-      <div class="retrato" id="retrato" role="img" aria-label="Foto de Rafael Florencio">
+      <div class="retrato" id="retrato">
         <div class="camada c-fundo" data-prof="10"><span class="mancha"></span></div>
         <div class="camada c-anel" data-prof="20">
           <svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="168" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-dasharray="2 9" stroke-linecap="round" stroke-width="3"/><circle cx="200" cy="200" r="132" fill="none" stroke="currentColor" stroke-opacity=".12"/></svg>
         </div>
         <div class="camada c-pessoa" data-prof="30">
-          <!-- trocar pela foto recortada (fundo transparente) quando chegar -->
-          <div class="foto-provisoria"><span>RF</span><small data-t="hero.foto">foto em breve</small></div>
+          <!-- boneco 16 bit (boneco.js) no lugar da foto -->
+          <div class="boneco" id="boneco"></div>
         </div>
         <div class="camada c-frente" data-prof="52">
           <span class="flutua f1 vidro">Power BI</span>
@@ -1000,5 +1003,6 @@ addEventListener("DOMContentLoaded", () => {
   tl.to({}, { duration: .7 }); // pausa: a última carta fica parada antes de a seção seguir
 });
 </script>
+<script src="boneco.js" defer></script>
 </body>
 </html>

@@ -73,16 +73,16 @@ h1, h2, h3, p { margin: 0; }
 [data-tema="escuro"] .retrato { background: #1b6a43; }
 .retrato .rf { font-size: clamp(80px, 12vw, 180px); font-weight: 700; letter-spacing: -.06em; color: #10231b; opacity: .9; }
 [data-tema="escuro"] .retrato .rf { color: var(--lima); }
-.retrato small { position: absolute; left: 18px; bottom: 16px; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: #10231b; }
+.retrato small { position: absolute; left: 18px; bottom: 20px; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: #10231b; }
 [data-tema="escuro"] .retrato small { color: var(--lima); }
-.retrato .selo { position: absolute; right: 16px; top: 16px; font: 500 11px var(--mono); text-transform: uppercase; padding: 6px 10px; border-radius: 999px; background: #10231b; color: var(--lima); }
+.retrato .selo { position: absolute; right: 16px; bottom: 14px; font: 500 11px var(--mono); text-transform: uppercase; padding: 6px 10px; border-radius: 999px; background: #10231b; color: var(--lima); }
 .numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: clamp(48px, 8vh, 90px); border-top: 1px solid var(--linha); padding-top: 18px; }
 .numeros div { display: grid; gap: 4px; }
 .numeros span { color: var(--suave); }
 .numeros b { font-weight: 500; font-size: clamp(16px, 1.5vw, 19px); }
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; }
-  .retrato { aspect-ratio: 16 / 10; max-width: 520px; }
+  .retrato { aspect-ratio: 4 / 3; max-width: 520px; }
   .numeros { grid-template-columns: 1fr; gap: 14px; }
   .numeros div { grid-template-columns: 130px 1fr; align-items: baseline; }
 }
@@ -242,6 +242,7 @@ footer a:hover { color: var(--texto); }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 </style>
+<link rel="stylesheet" href="../boneco.css">
 </head>
 <body>
 
@@ -275,11 +276,11 @@ footer a:hover { color: var(--texto); }
           <h1><span class="linha l-ola"><span data-t="hero.ola">oi, eu sou o</span></span><span class="linha"><span>rafa<em>.</em></span></span></h1>
           <p class="lead surge"><span data-t="hero.q1">Trabalho com dados</span> <span class="ic" style="color:#c99a00"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 12a1 1 0 0 1 1 1v11H4a1 1 0 0 1-1-1V13a1 1 0 0 1 1-1h6Zm-2-.5V7a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v17h-4.5V13a1.5 1.5 0 0 0-1.5-1.5H8Zm5-6V1a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v22a1 1 0 0 1-1 1h-3.5V7A1.5 1.5 0 0 0 15 5.5h-2Z"/></svg></span> <span data-t="hero.q2">no Financeiro e venho do design. Sou meio viciado em pegar o trabalho manual</span> <span class="ic" style="color:#217346"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 1.5q.41 0 .7.3.3.29.3.7v19q0 .41-.3.7-.29.3-.7.3H7q-.41 0-.7-.3-.3-.29-.3-.7V18H1q-.41 0-.7-.3-.3-.29-.3-.7V7q0-.41.3-.7Q.58 6 1 6h5V2.5q0-.41.3-.7.29-.3.7-.3zM6 13.28l1.42 2.66h2.14l-2.38-3.87 2.34-3.8H7.46l-1.3 2.4-.05.08-.04.09-.64-1.28-.66-1.29H2.59l2.27 3.82-2.48 3.85h2.16zM14.25 21v-3H7.5v3zm0-4.5v-3.75H12v3.75zm0-5.25V7.5H12v3.75zm0-5.25V3H7.5v3zm8.25 15v-3h-6.75v3zm0-4.5v-3.75h-6.75v3.75zm0-5.25V7.5h-6.75v3.75zm0-5.25V3h-6.75v3Z"/></svg></span> <span data-t="hero.q3">de todo dia e fazer ele rodar</span> <span class="ic" style="color:#0066FF"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m20.079 7.235 3.666 4.097c.34.38.34.956 0 1.336l-7.63 8.528c-.19.213-.462.334-.748.334H7.289l12.79-14.295ZM6.789 21.53H1.005c-.867 0-1.326-1.025-.748-1.671L15.748 2.545c.139.057.265.145.367.259l3.631 4.058a.478.478 0 0 0-.039.039L6.916 21.197a.497.497 0 0 0-.127.333Zm8.356-19.06-8.192 9.155L.257 4.141c-.578-.646-.119-1.671.748-1.671h14.14Z"/></svg></span> <span data-t="hero.q4">sozinho.</span></p>
         </div>
-        <div class="retrato surge" role="img" aria-label="Espaço para a foto de Rafael Florencio">
-          <!-- trocar pela foto recortada quando chegar -->
+        <div class="retrato surge">
+          <!-- boneco 16 bit (boneco.js) no lugar da foto -->
           <span class="selo" data-t="hero.selo">BI · automação</span>
-          <span class="rf">RF</span>
-          <small data-t="hero.foto">foto em breve</small>
+          <div class="boneco" id="boneco"></div>
+          <small data-t="hero.foto">clique em mim</small>
         </div>
       </div>
       <div class="numeros surge">
@@ -496,7 +497,7 @@ $("#chaveTema").addEventListener("click", () => {
 /* idioma: português no HTML, inglês aqui */
 const EN = {
   "menu.sobre": "About", "menu.penso": "How I think", "menu.projetos": "Projects", "menu.traj": "Journey", "menu.contato": "Contact",
-  "topo.meio": "Design · Data · Automation", "hero.ola": "hi, i’m", "hero.foto": "photo coming soon", "hero.selo": "BI · automation",
+  "topo.meio": "Design · Data · Automation", "hero.ola": "hi, i’m", "hero.foto": "click me", "hero.selo": "BI · automation",
   "hero.q1": "I work with data", "hero.q2": "in Finance and come from design. I’m a bit obsessed with taking everyday manual work", "hero.q3": "and making it run", "hero.q4": "on its own.",
   "num.1r": "Design", "num.1": "since 2015", "num.2r": "Finance", "num.2": "~7 years of processes", "num.3r": "Today", "num.3": "data, BI and automation",
   "sobre.rotulo": "About", "sobre.ferr": "Tools I use",
@@ -617,5 +618,6 @@ if (!reduzir && "IntersectionObserver" in window) {
   }), { threshold: .3 }).observe(palco);
 })();
 </script>
+<script src="../boneco.js" defer></script>
 </body>
 </html>
