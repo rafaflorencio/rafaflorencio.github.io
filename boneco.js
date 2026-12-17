@@ -109,15 +109,19 @@
   }, 1800);
 
   // ---------- piscar ----------
+  // uma piscada só (fecha e abre)
+  function umaPiscada() {
+    if (ocupado || st.olhoE !== "aberto" || st.olhoD !== "aberto") return;
+    st.olhoE = st.olhoD = "meio"; desenha();
+    setTimeout(() => { if (st.olhoE === "meio") { st.olhoE = st.olhoD = "fechado"; desenha(); } }, 50);
+    setTimeout(() => { if (st.olhoE === "fechado") { st.olhoE = st.olhoD = "meio"; desenha(); } }, 140);
+    setTimeout(() => { if (st.olhoE === "meio") { st.olhoE = st.olhoD = "aberto"; desenha(); } }, 190);
+  }
+  // um único relógio de piscar: a cada 3 a 7 s, às vezes uma piscada dupla
   function piscar() {
-    if (!ocupado && st.olhoE === "aberto" && st.olhoD === "aberto") {
-      st.olhoE = st.olhoD = "meio"; desenha();
-      setTimeout(() => { if (st.olhoE === "meio") { st.olhoE = st.olhoD = "fechado"; desenha(); } }, 50);
-      setTimeout(() => { if (st.olhoE === "fechado") { st.olhoE = st.olhoD = "meio"; desenha(); } }, 140);
-      setTimeout(() => { if (st.olhoE === "meio") { st.olhoE = st.olhoD = "aberto"; desenha(); } }, 190);
-      if (Math.random() < .2) setTimeout(piscar, 320);    // às vezes pisca duas vezes
-    }
-    setTimeout(piscar, 2200 + Math.random() * 3200);
+    umaPiscada();
+    if (Math.random() < .15) setTimeout(umaPiscada, 320);
+    setTimeout(piscar, 3000 + Math.random() * 4000);
   }
   setTimeout(piscar, 1500);
 
